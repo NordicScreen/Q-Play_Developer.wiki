@@ -26,10 +26,10 @@
   - [Resouce script structure]()
     - Integration template `setup`
     - Integration template `script`
-  - [WebCapture functions]()
+  - [WebCapture functions](https://github.com/NordicScreen/Q-Play_Developer/wiki/WebCapture-scripts#)
 
 # App Development
 - **[App Development](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-Development)**
 
 # Settings
-- **[App and integration settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings)**
+- **[App and integration settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings#function-specifications)**
