@@ -76,4 +76,186 @@ See the [Script Steps Specifications](https://github.com/NordicScreen/Q-Play_Dev
 
 ## Function specifications
 
+### `goto`
+
+Direct the browser to go to a specific website/URL.
+
+Usage: 
+```
+{
+    "function": "goto",
+    "args": [
+        "<URL>" # URL to the website to capture.
+    ],
+    "order": <order>
+}
+```
+Example:
+```
+{
+    "function": "goto",
+    "args": [
+        "https://webbrowsertools.com/timezone/"
+    ],
+    "order": 10
+}
+```
+
+### `reload`
+
+Reloads the current page.
+
+- Name: `reload`
+Usage: 
+```
+{
+    "function": "reload",
+    "args": [],
+    "order": <order>
+}
+```
+Example:
+```
+{
+    "function": "reload",
+    "args": [],
+    "order": 10
+}
+```
+
+### `sleep`
+
+Pauses the script for a given duration (milliseconds).
+
+Usage:
+```
+{
+    "function": "sleep",
+    "args": [
+        <timeoutInMilliseconds>
+    ],
+    "order": <order>
+}
+```
+Example (wait for 5 seconds):
+```
+{
+    "function": "sleep",
+    "args": [
+        5000
+    ],
+    "order": 10
+}
+```
+
+### `waitForSelector`
+
+_COMING SOON_
+
+### `waitForNetworkIdle`
+
+_COMING SOON_
+
+### `click`
+
+_COMING SOON_
+
+### `type`
+
+_COMING SOON_
+
+### `scrollTo`
+
+_COMING SOON_
+
+### `scrollIntoView`
+
+_COMING SOON_
+
+### `scrollAllIntoView`
+
+_COMING SOON_
+
+### `hideElement`
+
+_COMING SOON_
+
+### `removeElement`
+
+_COMING SOON_
+
+### `setElementStyle`
+
+_COMING SOON_
+
+### `getElementBounds`
+
+_COMING SOON_
+
+### `getElementPosX`
+
+_COMING SOON_
+
+### `getElementPosY`
+
+_COMING SOON_
+
+### `getElementWidth`
+
+_COMING SOON_
+
+### `getElementHeight`
+
+_COMING SOON_
+
+### `mathSum`
+
+_COMING SOON_
+
+### `mathSubtract`
+
+_COMING SOON_
+
+### `mathMultiply`
+
+_COMING SOON_
+
+### `mathDivide`
+
+_COMING SOON_
+
+### `urlMatch`
+
+_COMING SOON_
+
+### `createObject`
+
+_COMING SOON_
+
+### `setVariable`
+
+_COMING SOON_
+
+### `setGlobalVariable`
+
+_COMING SOON_
+
+### `setBasicAuthorizationHeader`
+
+_COMING SOON_
+
+### `authGoogleSSO`
+
+_COMING SOON_
+
+### `authMicrosoftSSO`
+
+_COMING SOON_
+
+### `authGitHubSSO`
+
+_COMING SOON_
+
+### `authAmazonSSO`
+
 _COMING SOON_
