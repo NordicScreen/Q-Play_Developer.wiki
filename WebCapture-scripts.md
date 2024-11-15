@@ -113,133 +113,506 @@ See the [Script Steps Specifications](https://github.com/NordicScreen/Q-Play_Dev
 
 Direct the browser to go to a specific website/URL.
 
-Usage: 
-```
-{
-    "function": "goto",
-    "args": [
-        "<URL>" # URL to the website to capture.
-    ],
-    "order": <order>
-}
-```
-Example:
-```
-{
-    "function": "goto",
-    "args": [
-        "https://webbrowsertools.com/timezone/"
-    ],
-    "order": 10
-}
-```
+- Required number of args: 1
+- Return: none
+- Usage: 
+    ```
+    {
+        "function": "goto",
+        "args": [
+            "<URL>" # [Required] URL to the website to capture.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "goto",
+        "args": [
+            "https://webbrowsertools.com/timezone/"
+        ],
+        "order": 10
+    }
+    ```
 
 ### `reload`
 
 Reloads the current page.
 
-- Name: `reload`
-Usage: 
-```
-{
-    "function": "reload",
-    "args": [],
-    "order": <order>
-}
-```
-Example:
-```
-{
-    "function": "reload",
-    "args": [],
-    "order": 10
-}
-```
+- Required number of args: 0
+- Return: none
+- Usage: 
+    ```
+    {
+        "function": "reload",
+        "args": [],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "reload",
+        "args": [],
+        "order": 10
+    }
+    ```
 
 ### `sleep`
 
 Pauses the script for a given duration (milliseconds).
 
-Usage:
-```
-{
-    "function": "sleep",
-    "args": [
-        <timeoutInMilliseconds>
-    ],
-    "order": <order>
-}
-```
-Example (wait for 5 seconds):
-```
-{
-    "function": "sleep",
-    "args": [
-        5000
-    ],
-    "order": 10
-}
-```
+- Required number of args: 1
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "sleep",
+        "args": [
+            <timeoutInMilliseconds> # [Required] Number of milliseconds to sleep.
+        ],
+        "order": <order>
+    }
+    ```
+- Example (wait for 5 seconds):
+    ```
+    {
+        "function": "sleep",
+        "args": [
+            5000
+        ],
+        "order": 10
+    }
+    ```
 
 ### `waitForSelector`
 
-_COMING SOON_
+Waits for a specific DOM element to appear on the page before proceeding.
+
+- Required number of args: 1
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "waitForSelector",
+        "args": [
+            "<selector>",                          # [Required] Element selector.
+            {                                      # [Optional] Options array.
+                "timeout": <timeoutInMilliseconds> # [Optional] Max time to wait before giving up.
+            }
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "waitForSelector",
+        "args": [
+            "#button-submit",
+            { "timeout": 10000 }
+        ],
+        "order": 10
+    }
+    ```
 
 ### `waitForNetworkIdle`
 
-_COMING SOON_
+Pauses execution until the network activity reduces to a specified level, useful for ensuring page loads completely.
+
+- Required number of args: 1
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "waitForNetworkIdle",
+        "args": [
+            {                                 # [Required] Options array.
+                "concurrency": <concurrency>, # [Optional] Number of concurrent request that are allowed to consider network idle
+                "idleTime": <idleTime>        # [Optional] Number of milliseconds the network must be idle in before continuing
+            }
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "waitForNetworkIdle",
+        "args": [
+            { "concurrency": 2, "idleTime": 500 }
+        ],
+        "order": 10
+    }
+    ```
 
 ### `click`
 
-_COMING SOON_
+Simulates a click on a specified element.
+
+- Required number of args: 1
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "click",
+        "args": [
+            "<selector>" # [Required] Element selector.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "click",
+        "args": [
+            "#submit-button"
+        ],
+        "order": 10
+    }
+    ```
 
 ### `type`
 
-_COMING SOON_
+Types a given text into an input field.
+
+- Required number of args: 2
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "type",
+        "args": [
+            "<selector>", # [Required] Element selector.
+            "<text>"      # [Required] Text to type in the input field.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "type",
+        "args": [
+            "#username",
+            "testUser"
+        ],
+        "order": 10
+    }
+    ```
 
 ### `scrollTo`
 
-_COMING SOON_
+Scrolls the page by a specific position from top-left corner.
+
+- Required number of args: 2
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "scrollTo",
+        "args": [
+            <xPosition>, # [Required] X-position to scroll to (in px).
+            <yPosition>  # [Required] Y-position to scroll to (in px).
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "scrollTo",
+        "args": [
+            0,
+            500
+        ],
+        "order": 10
+    }
+    ```
 
 ### `scrollIntoView`
 
-_COMING SOON_
+Scrolls the page until a specified element is in view.
+
+- Required number of args: 1
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "scrollIntoView",
+        "args": [
+            "<selector>" # [Required] Element selector.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "scrollIntoView",
+        "args": [
+            "#main-content"
+        ],
+        "order": 10
+    }
+    ```
 
 ### `scrollAllIntoView`
 
-_COMING SOON_
+Loops though all elements found for the `selector` and in turn scrolls the page to make them visible.
+
+- Required number of args: 1
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "scrollIntoView",
+        "args": [
+            "<selector>" # [Required] Element selector.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "scrollIntoView",
+        "args": [
+            "img"
+        ],
+        "order": 10
+    }
+    ```
 
 ### `hideElement`
 
-_COMING SOON_
+Hides a specified element on the page by setting its visibility.
+
+- Required number of args: 1
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "hideElement",
+        "args": [
+            "<selector>" # [Required] Element selector.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "hideElement",
+        "args": [
+            "#top-menu"
+        ],
+        "order": 10
+    }
+    ```
 
 ### `removeElement`
 
-_COMING SOON_
+Removes a specified element on the page from the DOM.
+
+- Required number of args: 1
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "removeElement",
+        "args": [
+            "<selector>" # [Required] Element selector.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "removeElement",
+        "args": [
+            "#top-menu"
+        ],
+        "order": 10
+    }
+    ```
 
 ### `setElementStyle`
 
-_COMING SOON_
+Sets or overwrite a css property on a specified element.
+
+- Required number of args: 3
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "setElementStyle",
+        "args": [
+            "<selector>",    # [Required] Element selector.
+            "<cssProperty>", # [Required] The CSS property to set.
+            "<newValue>"     # [Required] New value for the CSS property.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "setElementStyle",
+        "args": [
+            "#top-menu"
+        ],
+        "order": 10
+    }
+    ```
 
 ### `getElementBounds`
 
-_COMING SOON_
+Get the bounds (position and size) of a specific element.
+
+- Required number of args: 1
+- Return: object {x: number, y: number, width: number, height: number}
+- Usage:
+    ```
+    {
+        "function": "getElementBounds",
+        "args": [
+            "<selector>" # [Required] Element selector.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "getElementBounds",
+        "args": [
+            "#top-menu"
+        ],
+        "as": "topMenuBounds",
+        "order": 10
+    }
+    ```
 
 ### `getElementPosX`
 
-_COMING SOON_
+Get the x-position of a specific element.
+
+- Required number of args: 1
+- Return: number
+- Usage:
+    ```
+    {
+        "function": "getElementPosX",
+        "args": [
+            "<selector>" # [Required] Element selector.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "getElementPosX",
+        "args": [
+            "#top-menu"
+        ],
+        "as": "topMenuX",
+        "order": 10
+    }
+    ```
 
 ### `getElementPosY`
 
-_COMING SOON_
+Get the y-position of a specific element.
+
+- Required number of args: 1
+- Return: number
+- Usage:
+    ```
+    {
+        "function": "getElementPosY",
+        "args": [
+            "<selector>" # [Required] Element selector.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "getElementPosY",
+        "args": [
+            "#top-menu"
+        ],
+        "as": "topMenuY",
+        "order": 10
+    }
+    ```
 
 ### `getElementWidth`
 
-_COMING SOON_
+Get the width of a specific element.
+
+- Required number of args: 1
+- Return: number
+- Usage:
+    ```
+    {
+        "function": "getElementWidth",
+        "args": [
+            "<selector>" # [Required] Element selector.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "getElementWidth",
+        "args": [
+            "#top-menu"
+        ],
+        "as": "topMenuWidth",
+        "order": 10
+    }
+    ```
 
 ### `getElementHeight`
 
-_COMING SOON_
+Get the height of a specific element.
+
+- Required number of args: 1
+- Return: number
+- Usage:
+    ```
+    {
+        "function": "getElementHeight",
+        "args": [
+            "<selector>" # [Required] Element selector.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "getElementHeight",
+        "args": [
+            "#top-menu"
+        ],
+        "as": "topMenuHeight",
+        "order": 10
+    }
+    ```
 
 ### `mathSum`
 
