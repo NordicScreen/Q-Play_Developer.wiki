@@ -6,7 +6,7 @@
     - Structure
     - Execution and scopes
     - WebCapture or WebAPI
-  - [Developing](https://github.com/NordicScreen/Q-Play_Developer/wiki/IntegrationDevelopment#developing)
+  - [Developing](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Development#developing)
     - Working with Postman
     - Testing in Q-Play
 
