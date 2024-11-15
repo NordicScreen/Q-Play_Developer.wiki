@@ -616,52 +616,387 @@ Get the height of a specific element.
 
 ### `mathSum`
 
-_COMING SOON_
+Summarize two numbers.
+
+- Required number of args: 2
+- Return: number
+- Usage:
+    ```
+    {
+        "function": "mathSum",
+        "args": [
+            "<number>" # [Required] First number.
+            "<number>" # [Required] Second number.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "mathSum",
+        "args": [
+            "${variable.name}",
+            100
+        ],
+        "as": "calcResult",
+        "order": 10
+    }
+    ```
 
 ### `mathSubtract`
 
-_COMING SOON_
+Subtracts two numbers.
+
+- Required number of args: 2
+- Return: number
+- Usage:
+    ```
+    {
+        "function": "mathSubtract",
+        "args": [
+            "<number>" # [Required] First number.
+            "<number>" # [Required] Second number.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "mathSubtract",
+        "args": [
+            "${variable.name}",
+            100
+        ],
+        "as": "calcResult",
+        "order": 10
+    }
+    ```
 
 ### `mathMultiply`
 
-_COMING SOON_
+Multiply two numbers.
+
+- Required number of args: 2
+- Return: number
+- Usage:
+    ```
+    {
+        "function": "mathMultiply",
+        "args": [
+            "<number>" # [Required] First number.
+            "<number>" # [Required] Second number.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "mathMultiply",
+        "args": [
+            "${variable.name}",
+            100
+        ],
+        "as": "calcResult",
+        "order": 10
+    }
+    ```
 
 ### `mathDivide`
 
-_COMING SOON_
+Divides two numbers.
+
+- Required number of args: 2
+- Return: number
+- Usage:
+    ```
+    {
+        "function": "mathDivide",
+        "args": [
+            "<number>", # [Required] First number.
+            "<number>"  # [Required] Second number.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "mathDivide",
+        "args": [
+            "${variable.name}",
+            100
+        ],
+        "as": "calcResult",
+        "order": 10
+    }
+    ```
 
 ### `urlMatch`
 
-_COMING SOON_
+Checks if the current URL matches a given regular expression pattern.
+
+- Required number of args: 1
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "urlMatch",
+        "args": [
+            [                # [Required] Pattern array.
+                "<pattern>", # [Required] Regular expression pattern.
+                "<flags>",   # [Optional] Regular expression flags.
+            ],
+            <invertCheck>    # [Optional] Invert match check.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example (check if pattern does *NOT* match the current URL):
+    ```
+    {
+        "function": "urlMatch",
+        "args": [
+            [ "/login", "gi" ],
+            true
+        ],
+        "order": 10
+    }
+    ```
 
 ### `createObject`
 
-_COMING SOON_
+Create an object and store it in a scope variable.
+
+- Required number of args: 0
+- Return: number
+- Usage:
+    ```
+    {
+        "function": "createObject",
+        "args": [
+            {} # [Optional] An object with properties, empty object will be created if omitted.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "mathMultiply",
+        "args": [
+            { "value": 123 }
+        ],
+        "as": "myObject",
+        "order": 10
+    }
+    ```
 
 ### `setVariable`
 
-_COMING SOON_
+Assigns a value to a scope variable.
+
+- Required number of args: 1
+- Return: number
+- Usage:
+    ```
+    {
+        "function": "setVariable",
+        "args": [
+            "<value>" # [Required] The value to be set.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "setVariable",
+        "args": [
+            "new value"
+        ],
+        "as": "myVariable",
+        "order": 10
+    }
 
 ### `setGlobalVariable`
 
-_COMING SOON_
+Assigns a value to a global variable.
+
+- Required number of args: 1
+- Return: number
+- Usage:
+    ```
+    {
+        "function": "setGlobalVariable",
+        "args": [
+            "<value>" # [Required] The value to be set.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "setGlobalVariable",
+        "args": [
+            "new value"
+        ],
+        "as": "myVariable",
+        "order": 10
+    }
 
 ### `setBasicAuthorizationHeader`
 
-_COMING SOON_
+Sets a basic authorization header for HTTP requests.
+
+- Required number of args: 2
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "setBasicAuthorizationHeader",
+        "args": [
+            "<username>", # [Required] Username.
+            "<password>"  # [Required] Password.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "setBasicAuthorizationHeader",
+        "args": [
+            "userName",
+            "${secretPassword}"
+        ],
+        "order": 10
+    }
+    ```
 
 ### `authGoogleSSO`
 
-_COMING SOON_
+Macro that handles login on Google's SSO login page.
+
+- Required number of args: 2
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "authGoogleSSO",
+        "args": [
+            "<username>", # [Required] Username.
+            "<password>"  # [Required] Password.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "authGoogleSSO",
+        "args": [
+            "userName",
+            "${secretPassword}"
+        ],
+        "order": 10
+    }
+    ```
 
 ### `authMicrosoftSSO`
 
-_COMING SOON_
+Macro that handles login on Microsoft's SSO login page.
+
+- Required number of args: 2
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "authMicrosoftSSO",
+        "args": [
+            "<username>", # [Required] Username.
+            "<password>"  # [Required] Password.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "authMicrosoftSSO",
+        "args": [
+            "userName",
+            "${secretPassword}"
+        ],
+        "order": 10
+    }
+    ```
 
 ### `authGitHubSSO`
 
-_COMING SOON_
+Macro that handles login on GitHub's SSO login page.
+
+- Required number of args: 2
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "authGitHubSSO",
+        "args": [
+            "<username>", # [Required] Username.
+            "<password>"  # [Required] Password.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "authGitHubSSO",
+        "args": [
+            "userName",
+            "${secretPassword}"
+        ],
+        "order": 10
+    }
+    ```
 
 ### `authAmazonSSO`
 
-_COMING SOON_
+Macro that handles login on Amazon's SSO login page.
+
+- Required number of args: 2
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "authAmazonSSO",
+        "args": [
+            "<username>", # [Required] Username.
+            "<password>"  # [Required] Password.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "authAmazonSSO",
+        "args": [
+            "userName",
+            "${secretPassword}"
+        ],
+        "order": 10
+    }
+    ```
