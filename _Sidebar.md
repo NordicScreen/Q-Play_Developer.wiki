@@ -11,19 +11,19 @@
     - Testing in Q-Play
 
 - **[WebAPI scripts](https://github.com/NordicScreen/Q-Play_Developer/wiki/WebAPI-scripts)**
-  - [Template script structure]()
+  - [Template script structure](https://github.com/NordicScreen/Q-Play_Developer/wiki/WebAPI-scripts#template-script-structure)
     - Integration template `setup`
     - Integration template `script`
-  - [Resouce script structure]()
+  - [Resouce script structure](https://github.com/NordicScreen/Q-Play_Developer/wiki/WebAPI-scripts#resource-script-structure)
     - Integration template `setup`
     - Integration template `script`
   - [WebAPI functions]()
 
 - **[WebCapture scripts](https://github.com/NordicScreen/Q-Play_Developer/wiki/WebCapture-scripts)**
-  - [Template script structure]()
+  - [Template script structure](https://github.com/NordicScreen/Q-Play_Developer/wiki/WebCapture-scripts#template-script-structure)
     - Integration template `setup`
     - Integration template `script`
-  - [Resouce script structure]()
+  - [Resouce script structure](https://github.com/NordicScreen/Q-Play_Developer/wiki/WebCapture-scripts#resource-script-structure)
     - Integration template `setup`
     - Integration template `script`
   - [WebCapture functions](https://github.com/NordicScreen/Q-Play_Developer/wiki/WebCapture-scripts#function-specifications)
