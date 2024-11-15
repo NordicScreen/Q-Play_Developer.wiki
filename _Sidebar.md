@@ -15,8 +15,8 @@
     - Integration template `setup`
     - Integration template `script`
   - [Resouce script structure](https://github.com/NordicScreen/Q-Play_Developer/wiki/WebAPI-scripts#resource-script-structure)
-    - Integration template `setup`
-    - Integration template `script`
+    - Resource template `setup`
+    - Resource template `script`
   - [WebAPI functions]()
 
 - **[WebCapture scripts](https://github.com/NordicScreen/Q-Play_Developer/wiki/WebCapture-scripts)**
@@ -24,8 +24,8 @@
     - Integration template `setup`
     - Integration template `script`
   - [Resouce script structure](https://github.com/NordicScreen/Q-Play_Developer/wiki/WebCapture-scripts#resource-script-structure)
-    - Integration template `setup`
-    - Integration template `script`
+    - Resource template `setup`
+    - Resource template `script`
   - [WebCapture functions](https://github.com/NordicScreen/Q-Play_Developer/wiki/WebCapture-scripts#function-specifications)
 
 # App Development
