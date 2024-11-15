@@ -1,1 +1,2 @@
-CUSTOM 
+- [Integration Development](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Development)
+  - test
