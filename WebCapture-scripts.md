@@ -76,6 +76,39 @@ See the [Script Steps Specifications](https://github.com/NordicScreen/Q-Play_Dev
 
 ## Function specifications
 
+- [`goto`](#goto)
+- [`reload`](#reload)
+- [`sleep`](#sleep)
+- [`waitForSelector`](#waitforselector)
+- [`waitForNetworkIdle`](#waitfornetworkidle)
+- [`click`](#click)
+- [`type`](#type)
+- [`scrollTo`](#scrollto)
+- [`scrollIntoView`](#scrollintoview)
+- [`scrollAllIntoView`](#scrollallintoview)
+- [`hideElement`](#hideelement)
+- [`removeElement`](#removeelement)
+- [`setElementStyle`](#setelementstyle)
+- [`getElementBounds`](#getelementbounds)
+- [`getElementPosX`](#getelementposx)
+- [`getElementPosY`](#getelementposy)
+- [`getElementWidth`](#getelementwidth)
+- [`getElementHeight`](#getelementheight)
+- [`mathSum`](#mathsum)
+- [`mathSubtract`](#mathsubtract)
+- [`mathMultiply`](#mathmultiply)
+- [`mathDivide`](#mathdivide)
+- [`urlMatch`](#urlmatch)
+- [`createObject`](#createobject)
+- [`setVariable`](#setvariable)
+- [`setGlobalVariable`](#setglobalvariable)
+- [`setBasicAuthorizationHeader`](#setbasicauthorizationheader)
+- [`authGoogleSSO`](#authgooglesso)
+- [`authMicrosoftSSO`](#authmicrosoftsso)
+- [`authGitHubSSO`](#authgithubsso)
+- [`authAmazonSSO`](#authamazonsso)
+
+
 ### `goto`
 
 Direct the browser to go to a specific website/URL.
