@@ -791,7 +791,7 @@ Create an object and store it in a scope variable.
 - Example:
     ```
     {
-        "function": "mathMultiply",
+        "function": "createObject",
         "args": [
             { "value": 123 }
         ],
