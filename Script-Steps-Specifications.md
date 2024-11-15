@@ -1,5 +1,7 @@
 # Script Steps Specifications
 
+## The step stucture
+
 Each script steps are structured as the following:
 
 ```
@@ -14,8 +16,8 @@ Each script steps are structured as the following:
 ```
 
 - The `function` value defines which function the step is invoking.
-    - See the [WebAPI Script Functions](./FUNCTIONS_API.md) for WebAPI type.
-    - See the [WebCapture Script Functions](./FUNCTIONS_WC.md) for WebCapture type.
+    - See the [WebAPI Script Functions](https://github.com/NordicScreen/Q-Play_Developer/wiki/WebAPI-scripts#function-specifications) for WebAPI type.
+    - See the [WebCapture Script Functions](https://github.com/NordicScreen/Q-Play_Developer/wiki/WebAPI-scripts#function-specifications) for WebCapture type.
 - The `args` array should contain the function arguments.
 - If the `condition` fails, the step will be skipped. See [Step conditions]
 - If `as` is set, the return value of the function will be stored in this scope variable (overwriting).
