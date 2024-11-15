@@ -62,6 +62,16 @@ The `steps` is an array of steps to execute during script execution.
 
 See the [Script Steps Specifications](https://github.com/NordicScreen/Q-Play_Developer/wiki/Script-Steps-Specifications) for further information.
 
+## Resource script structure
+
+### Resource template `setup`
+
+_COMING SOON_
+
+### Resource template `script`
+
+_COMING SOON_
+
 ## Function specifications
 
 - [`createObject`](#createobject)
