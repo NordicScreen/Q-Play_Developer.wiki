@@ -93,7 +93,46 @@ To create a new integration resource use the following structure:
 
 ### Resource template `script`
 
-_COMING SOON_
+To create a new integration resource use the following structure:
+```
+"setup": {
+    "script_variation": "default",
+    "browser": { ... },
+    "capture": { ... },
+    "variables": { ... }
+}
+```
+
+Where:
+
+- The `script_variation` decides which variation of the `script` is going to be executed.
+- The `browser` section is optional and has the following valid structure:
+
+    ```
+    browser?: {
+        viewport?: { width: number, height: number }   // Browser's viewport size
+    }
+    ```
+
+- The `capture` section is optional. If defined it can have one of the two structures:
+
+    ```
+    capture?: {
+        element: string   // Select for the element to perform screencapture on.
+    }
+    ```
+    or
+    ```
+    capture?: {
+        clip_x: string | number, // coordinates for area to perform screencapture on
+        clip_y: string | number,
+        clip_w: string | number,
+        clip_h: string | number
+    }
+    ```
+
+- Variables can be defined by adding key-value pairs to the `variables` section.
+
 
 ## Function specifications
 
