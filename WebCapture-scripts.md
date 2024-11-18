@@ -77,8 +77,19 @@ See the [Script Steps Specifications](https://github.com/NordicScreen/Q-Play_Dev
 ## Resource script structure
 
 ### Resource template `setup`
+To create a new integration resource use the following structure:
+```
+{
+    "identifier": "Timezone",
+    "name": "timezone",
+    "mime_type": "image/png",
+    "settings": { ... },
+    "setup": { ... },
+    "script": { ... }
+}
+```
 
-_COMING SOON_
+- _For documentation of the `settings`, see [General app and integration settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings)_
 
 ### Resource template `script`
 
