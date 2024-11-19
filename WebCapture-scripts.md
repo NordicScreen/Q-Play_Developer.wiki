@@ -45,9 +45,11 @@ Where:
     ```
     browser?: {
         options?: {}                                   // not yet documented
-        viewport?: { width: number, height: number }   // Browser's viewport size
+        viewport?: { width: number, height: number }   // browser's viewport size
         timezone?: string                              // timezone like `Europe/Copenhagen`, default `UTC`
-        locale?: string                                // language locale, default `en_US`
+        locale?: string                                // language locale, default `en_US`,
+        user_agent?: string                            // custom user agent,
+        proxy?: string                                 // http proxy to use for requests,
     }
     ```
 
