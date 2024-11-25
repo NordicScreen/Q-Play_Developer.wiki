@@ -166,7 +166,7 @@ Where:
 - [`setGlobalVariable`](#setglobalvariable)
 - [`logVariable`](#logvariable)
 - [`logVariableType`](#logvariabletype)
-- [`triggerError`](#triggerrrror)
+- [`triggerError`](#triggererror)
 - [`setBasicAuthorizationHeader`](#setbasicauthorizationheader)
 - [`authGoogleSSO`](#authgooglesso)
 - [`authMicrosoftSSO`](#authmicrosoftsso)
