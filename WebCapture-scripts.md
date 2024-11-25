@@ -166,6 +166,7 @@ Where:
 - [`setGlobalVariable`](#setglobalvariable)
 - [`logVariable`](#logvariable)
 - [`logVariableType`](#logvariabletype)
+- [`triggerError`](#triggerrrror)
 - [`setBasicAuthorizationHeader`](#setbasicauthorizationheader)
 - [`authGoogleSSO`](#authgooglesso)
 - [`authMicrosoftSSO`](#authmicrosoftsso)
@@ -969,6 +970,37 @@ Output type of a variable to the logfile.
         "args": [
             "${variable}"
         ],
+        "order": 10
+    }
+
+### `triggerError`
+
+Triggers a script error, used with conditions.
+
+- Required number of args: 0
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "triggerError",
+        "args": [
+            "<message>" # [Optional] Error message.
+        ],
+        "condition": { ... },
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "triggerError",
+        "args": [
+            "Variable is not numeric"
+        ],
+        "condition": {
+            "value": "${variable}",
+            "operator": "isNumeric"
+        },
         "order": 10
     }
 
