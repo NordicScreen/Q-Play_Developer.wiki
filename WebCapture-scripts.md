@@ -164,6 +164,8 @@ Where:
 - [`createObject`](#createobject)
 - [`setVariable`](#setvariable)
 - [`setGlobalVariable`](#setglobalvariable)
+- [`logVariable`](#logvariable)
+- [`logVariableType`](#logvariabletype)
 - [`setBasicAuthorizationHeader`](#setbasicauthorizationheader)
 - [`authGoogleSSO`](#authgooglesso)
 - [`authMicrosoftSSO`](#authmicrosoftsso)
@@ -867,7 +869,7 @@ Create an object and store it in a scope variable.
 Assigns a value to a scope variable.
 
 - Required number of args: 1
-- Return: number
+- Return: none
 - Usage:
     ```
     {
@@ -895,7 +897,7 @@ Assigns a value to a scope variable.
 Assigns a value to a global variable.
 
 - Required number of args: 1
-- Return: number
+- Return: none
 - Usage:
     ```
     {
@@ -915,6 +917,58 @@ Assigns a value to a global variable.
             "new value"
         ],
         "as": "myVariable",
+        "order": 10
+    }
+
+### `logVariable`
+
+Output variable to the logfile (cast to string).
+
+- Required number of args: 1
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "logVariable",
+        "args": [
+            "<variable>" # [Required] The variable to be logged.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "logVariable",
+        "args": [
+            "${variable}"
+        ],
+        "order": 10
+    }
+
+### `logVariableType`
+
+Output type of a variable to the logfile.
+
+- Required number of args: 1
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "logVariableType",
+        "args": [
+            "<variable>" # [Required] The variable to be logged.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "logVariableType",
+        "args": [
+            "${variable}"
+        ],
         "order": 10
     }
 
