@@ -39,5 +39,5 @@ Where:
 
 - `value` is the property for the condition.
 - If the `operator` is executed on the `value` and `compare`,
-    - The `elementExists` operator will work by checking if the selector in `compare` exists on the page or frame.
+    - The `elementExists` operator will work by checking if the selector in `value` exists on the page or frame.
     - The `isNumeric` operator will work by checking if the `value` is numeric.
