@@ -120,7 +120,8 @@ Where:
 
     ```
     capture?: {
-        element: string   // Select for the element to perform screencapture on.
+        element: string,  // Select for the element to perform screencapture on.
+        frame?: string    // Optional selector for frame in which the element is positioned.
     }
     ```
     or
@@ -140,11 +141,13 @@ Where:
 
 - [`goto`](#goto)
 - [`reload`](#reload)
+- [`setViewport`](#setviewport)
 - [`sleep`](#sleep)
 - [`waitForSelector`](#waitforselector)
 - [`waitForNetworkIdle`](#waitfornetworkidle)
 - [`click`](#click)
 - [`type`](#type)
+- [`keyPress`](#keypress)
 - [`scrollTo`](#scrollto)
 - [`scrollIntoView`](#scrollintoview)
 - [`scrollAllIntoView`](#scrollallintoview)
@@ -220,6 +223,35 @@ Reloads the current page.
     {
         "function": "reload",
         "args": [],
+        "order": 10
+    }
+    ```
+
+### `setViewport`
+
+Reloads the current page.
+
+- Required number of args: 2
+- Return: none
+- Usage: 
+    ```
+    {
+        "function": "setViewport",
+        "args": [
+            <viewWidth>, # [Required] New width of the viewport.
+            <viewHeight>  # [Required] New height of the viewport.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "setViewport",
+        "args": [
+            800,
+            ${height}
+        ],
         "order": 10
     }
     ```
@@ -368,6 +400,35 @@ Types a given text into an input field.
     }
     ```
 
+### `keyPress`
+
+Types a given text into an input field.
+
+- Required number of args: 2
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "keyPress",
+        "args": [
+            "<selector>", # [Required] Element selector.
+            "<key>"       # [Required] The key to press.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "keyPress",
+        "args": [
+            "#search-input",
+            "Enter"
+        ],
+        "order": 10
+    }
+    ```
+
 ### `scrollTo`
 
 Scrolls the page by a specific position from top-left corner.
@@ -380,7 +441,8 @@ Scrolls the page by a specific position from top-left corner.
         "function": "scrollTo",
         "args": [
             <xPosition>, # [Required] X-position to scroll to (in px).
-            <yPosition>  # [Required] Y-position to scroll to (in px).
+            <yPosition>, # [Required] Y-position to scroll to (in px).
+            <selector>   # [Optional] Element selector.
         ],
         "order": <order>
     }
