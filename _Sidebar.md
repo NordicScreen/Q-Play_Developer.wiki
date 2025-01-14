@@ -36,5 +36,5 @@
 
 # Use Cases
 - [Webpage App](https://github.com/NordicScreen/Q-Play_Developer/wiki/Use-Case-%E2%80%90-Webpage-App)
-- [WebCapture App]()
+- [WebCapture App](https://github.com/NordicScreen/Q-Play_Developer/wiki/Use-Case-%E2%80%90-WebCapture-App)
 - [Data App]()
