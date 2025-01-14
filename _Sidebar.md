@@ -33,3 +33,5 @@
 
 # Settings
 - **[App and integration settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings)**
+
+# Use Cases
