@@ -35,6 +35,6 @@
 - **[App and integration settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings)**
 
 # Use Cases
-- [Webpage App]()
+- [Webpage App](https://github.com/NordicScreen/Q-Play_Developer/wiki/Use-Case-%E2%80%90-Webpage-App)
 - [WebCapture App]()
 - [Data App]()
