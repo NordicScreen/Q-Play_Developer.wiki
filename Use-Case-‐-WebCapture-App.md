@@ -64,3 +64,18 @@ The elementHeight variable will not be accessible outside of the “script” sc
 
 Now you can define your screenshot’s height based on the elementHeightGlobal variable in your setup. You can read more about the “setGlobalVariable” function here: https://github.com/NordicScreen/Q-Play_Developer/wiki/WebAPI-scripts#setglobalvariable
 
+## HTML xpath selectors
+
+When regular HTML selectors are not enough, we can use xpath selectors to select the specific element we desire. They are very useful on websites, where the HTML structure contains multiple elements with the same classes without properties, that could make specific elements stand out in the DOM. In this case we can select the desired element as the nth instance of the elements containing a specific class. 
+
+Example usage - getting the width of the 3rd occurance of the elements, that contain the class 'tile-body':
+
+````
+{
+    "function": "getElementWidth",
+    "args": ["xpath/(//div[contains(@class, 'tile-body')])[2]"]
+}
+````
+
+xpath selectors start with the prefix 'xpath/' followed by the xpath selector.
+
