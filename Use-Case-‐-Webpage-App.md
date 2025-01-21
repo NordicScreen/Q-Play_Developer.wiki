@@ -17,31 +17,6 @@ Example webpage app configuration:
    "backgroundColor": "#ffffff"
  },
  "settings": {
-   "iframe_url": {
-     "type": "string",
-     "label": "URL",
-     "default": "https://nordic-screen.com/developers",
-     "required": true,
-     "fixed": true,
-     "visible": false,
-     "order": 1,
-     "query_params": {}
-   },
-   "iframe_safe_mode": {
-     "type": "select",
-     "default": true,
-     "visible": false
-   },
-   "iframe_refresh_time": {
-     "type": "select",
-     "default": "0",
-     "visible": false
-   },
-   "iframe_view_width": {
-     "type": "select",
-     "default": 1920,
-     "visible": false
-   },
    "iframe_view_mode": {
      "type": "select",
      "default": "normal",
