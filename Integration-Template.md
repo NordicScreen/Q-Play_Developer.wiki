@@ -72,11 +72,11 @@ Example for creating via the Rest API:
 }
 ```
 
-- `version`: The version of the app (See [Versioning](https://github.com/NordicScreen/Q-Play_Developer/wiki/Versioning]) documentation).
+- `version`: The version of the app (See [Versioning](https://github.com/NordicScreen/Q-Play_Developer/wiki/Versioning) documentation).
 - `settings`: Settings specifications (See [App and integration settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings) documentation).
 - `setup`: Global script setup (see [Integration script setup](#integration-script-setup)).
 - `translations`: Translations for the settings (see [Translations](https://github.com/NordicScreen/Q-Play_Developer/wiki/Translations) documentation]) documentation).
-- `migration`: The version of the template (see [Migration](https://github.com/NordicScreen/Q-Play_Developer/wiki/Migration]) documentation).
+- `migration`: The version of the template (see [Migration](https://github.com/NordicScreen/Q-Play_Developer/wiki/Migration) documentation).
 
 
 ### Script Template
@@ -105,7 +105,7 @@ Example for creating via the Rest API:
 - `identifier`: A unique identifier within the `Template Version`.
 - `name`: The displayed name of the script template.
 - `mime_type`: Is still required, but is no longer used (deprecated).
-- `settings`: Settings specifications (see [App and integration settings](Template-Versioning])).
+- `settings`: Settings specifications (See [App and integration settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings) documentation).
 - `setup`: see [Integration script setup](#integration-script-setup).
 - `script`: The executable script variations (see [Script Steps Specifications]()).
 

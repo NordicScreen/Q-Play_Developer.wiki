@@ -16,13 +16,13 @@ classDiagram
         id: uuid
     }
     class `App Version` {
-        id: uuid
-    }
-    class `App Template` {
         version: string
     }
+    class `App Template` {
+        id: uuid
+    }
     class `App Template Version` {
-        identifier: string
+        version: string
     }
 
     `App` "1" o-- "*" `App Version`: version of
@@ -76,11 +76,10 @@ Example for creating via the Rest API:
     "migration": { ... }
 }
 ```
-
-- `version`: The version of the app (see [App and integration versioning](Template-Versioning])).
-- `settings`: Settings specifications (see [App and integration settings](Template-Versioning])).
-- `translations`: The version of the template (see [App and integration templates](Template-Versioning])).
-- `migration`: The version of the template (see [App and integration migration](Template-Versioning])).
+- `version`: The version of the app (See [Versioning](https://github.com/NordicScreen/Q-Play_Developer/wiki/Versioning) documentation).
+- `settings`: Settings specifications (See [App and integration settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings) documentation).
+- `translations`: Translations for the settings (see [Translations](https://github.com/NordicScreen/Q-Play_Developer/wiki/Translations) documentation]) documentation).
+- `migration`: The version of the template (see [Migration](https://github.com/NordicScreen/Q-Play_Developer/wiki/Migration) documentation).
 
 
 ### App Template
@@ -117,11 +116,11 @@ Example for creating via the Rest API:
 }
 ```
 
-- `version`: The version of the app (See [Versioning](https://github.com/NordicScreen/Q-Play_Developer/wiki/Versioning]) documentation).
+- `version`: The version of the app (See [Versioning](https://github.com/NordicScreen/Q-Play_Developer/wiki/Versioning) documentation).
 - `resources`: Required resources (See  [Data and image resource](#data-and-image-resource) section).
 - `settings`: Settings specifications (See [App and integration settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings) documentation).
 - `template`: HTML/LiquidJS content template (See [App Template Development](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-Template-Development) documentation).
- - `translations`: Template translations (See [App content translations](#app-content-translations]) section).
+ - `translations`: Template translations (See [App content translations](#app-content-translations) section).
 
 
 
@@ -160,10 +159,30 @@ Within the `template_variable`
 
 ## App content translations
 
-_UNDER DEVELOPMENT_
+Translations can be added to an `App Template Version` to translate content rendered.
+
+The format of the translations is defining string records to the supported languages:
+
+```
+"translations": {
+    "{{language}}": {
+        "{{string}}": "{{translation}}"
+    }
+}
+```
+- `language`: Examples: da, en, de
+- `string`: Example: Wind
+- `translation`: Example: Vind
+
+To translate strings in the template, the LiquidJS filter `translate` can be used.
+
+Example
+```
+<span>{{ "Wind" | translate }}</span>
+```
 
 
-## How to Use Metadata in a Web App
+## How to Use Metadata in a Data App
 
 _UNDER DEVELOPMENT_
 
