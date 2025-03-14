@@ -1,4 +1,11 @@
-# Integration Development
+# [Home](https://github.com/NordicScreen/Q-Play_Developer/wiki)
+## Development
+  - [Getting started](https://github.com/NordicScreen/Q-Play_Developer/wiki/Development#getting-started)
+  - [Developing with Q-Play](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template#general-information)
+    - Working with Postman and Rest API
+    - Testing in Q-Play
+
+## Integration Development
 - **[Building Integration Templates](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template)**
   - [Basic structure](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template#general-information)
     - Integration Template
@@ -16,13 +23,13 @@
 - **[Basic Script Functions](https://github.com/NordicScreen/Q-Play_Developer/wiki/Basic-Script-Functions)**
 - **[Browser Script Functions](https://github.com/NordicScreen/Q-Play_Developer/wiki/Browser-Script-Functions)**
 
-# App Development
+## App Development
 - **[App Development](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-Development)**
 
-# Settings
+## Settings
 - **[App and integration settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings)**
 
-# Use Cases
+## Use Cases
 - [General](https://github.com/NordicScreen/Q-Play_Developer/wiki/Use-Case-%E2%80%90-General)
 - [Webpage App](https://github.com/NordicScreen/Q-Play_Developer/wiki/Use-Case-%E2%80%90-Webpage-App)
 - [WebCapture App](https://github.com/NordicScreen/Q-Play_Developer/wiki/Use-Case-%E2%80%90-WebCapture-App)
