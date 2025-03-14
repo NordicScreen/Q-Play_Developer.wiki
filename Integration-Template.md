@@ -1,7 +1,5 @@
 # Building Integration Templates
 
-## General information
-
 ## Basic structure
 
 The basic structure of integration templates:
@@ -34,15 +32,9 @@ Where
 - A `Script Template` defines an executable script which can generate resources or perform other integration tasks.
 
 
-## Integration Template
+### Integration Template
 
 The base integration template defines the basic information of the template.
-
-- `name`: The name of the template must be globally unique.
-- `type`: Is `deprecated` but must be set to `webapi`.
-- `icon`: Icon to represent template and integrations (URL).
-- `icon`: Plain text describing of the integration template in general terms.
-
 
 Example for creating via the Rest API:
 ```
@@ -54,16 +46,19 @@ Example for creating via the Rest API:
 }
 ```
 
-## Template Version
+- `name`: The name of the template must be globally unique.
+- `type`: Is `deprecated` but must be set to `webapi`.
+- `icon`: Icon to represent template and integrations (URL).
+- `icon`: Plain text describing of the integration template in general terms.
+
+
+### Template Version
 
 A template version defines the global setings and setup of a specific version of the integration template.
 
-- `version`: The version of the template (see [App and integration versioning](Template-Versioning])).
-- `settings`: Global settings specifications (see [App and integration settings](Template-Versioning])).
-- `setup`: see [Global integration setup](#global-integration-setup).
-- `translations`: The version of the template (see [App and integration templates](Template-Versioning])).
-- `migration`: The version of the template (see [App and integration migration](Template-Versioning])).
+When created it will not imidiatly become available to other than the developer account it is created on. Once approved by NordicScreen, it will become available.
 
+Note that only one unapproved version can exist at a time for the `Integration Template` and can be refered to as a draft.
 
 Example for creating via the Rest API:
 
@@ -77,44 +72,16 @@ Example for creating via the Rest API:
 }
 ```
 
-
-### Global integration setup
-
-The global setup on the `Template Version` works as the base for all `Script Templates`. When executed, the two setups will be merged, with `Script Template` setup overriding keys in the `Template Version` setup.
-
-The basic structure of the setup:
-```
-"setup": {
-    "script_version": "v2.0",
-    "network": {
-        "persisted_cookies": true,
-        "timezone": "Europe/Copenhagen",
-        "locale": "da_DK",
-        "proxy": "http://10.0.42.55:3456",
-    },
-    "browser": {
-        "viewport": {
-            "width": 1920,
-            "height": 1080,
-        }
-    },
-    "macros": { ... },
-    "variables": { ... }
-}
-```
-
-- The `script_version` defines which version of the scripting engine to use. Only "v2.0" is currently valid.
-- If `network.persisted_cookies` is set to `true` cookies will be saved and restored between executions.
-- `network.timezone` defines the timezone to use in network requests.
-- The `network.locale` defines the locale/language to use in network requests.
-- An HTTP proxy can be applied to all network operations, using the `network.proxy` setup.
-- In the `browser.viewport` it is possible to set browser size.
-- In the `macros` section it is possible to define macro functions (see [Macro functions](Macro-functions])).
-- In the `variables` it is possible to pre-define variables for the script.
+- `version`: The version of the template (see [App and integration versioning](Template-Versioning])).
+- `settings`: Global settings specifications (see [App and integration settings](Template-Versioning])).
+- `setup`: Global script setup (see [Integration script setup](#integration-script-setup)).
+- `translations`: The version of the template (see [App and integration templates](Template-Versioning])).
+- `migration`: The version of the template (see [App and integration migration](Template-Versioning])).
 
 
-## Script Template
-The `script template` is a script that is executed and which can produce resources to be used by the app- and app templates.
+### Script Template
+
+The `script template` is a script that can be executed and which can produce resources to be used by the app- and app templates.
 
 Example for creating via the Rest API:
 
@@ -143,11 +110,17 @@ Example for creating via the Rest API:
 - `script`: The executable script variations (see [Script Steps Specifications]()).
 
 
-### Integration script setup
+## Integration script setup
+
+The setup is used to setup the script engine and setup the envionment before the script is executed.
+
+The global `setup` on the `Template Version` works as the base for all `Script Templates`. When executed, the two setups will be merged, with `Script Template` setup overriding keys in the `Template Version` setup. 
 
 The basic structure of the setup:
+
 ```
 "setup": {
+    "script_version": "v2.0",
     "script_variation": "default",
     "schedule": { ... },
     "network": {
@@ -167,7 +140,8 @@ The basic structure of the setup:
 }
 ```
 
-- `script_variation`: Which variation of the script to use.
+- `script_version` **(only in `Template Version`)** Defines which version of the scripting engine to use. Only "v2.0" is currently valid.
+- `script_variation`: **(only in `Script Template`)** Which variation of the script to use.
 - `schedule`: Execution schedule (see [Scheduling](#Scheduling)).
 - `network`: The network section:
     - If `persisted_cookies` is set to `true` cookies will be saved and restored between executions.
@@ -176,12 +150,13 @@ The basic structure of the setup:
     - An HTTP proxy can be applied to all network operations, using the `proxy` setup.
 - `browser`: The browser section:
     - In the `viewport` it is possible to set browser size.
-- In the `macros` section it is possible to define macro functions (see [Macro functions](Macro-functions])).
+- In the `macros` section it is possible to define macro functions (see [Macro functions](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Scripting#script-functions])).
 - In the `variables` it is possible to pre-define variables for the script.
 
-### Scheduling
+## Scheduling
 
 There are 4 types of valid scheduling types:
+
 - `manual`: Only executed by manual user action.
     ```
     "schedule": {

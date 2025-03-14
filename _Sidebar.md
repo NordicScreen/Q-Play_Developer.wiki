@@ -1,5 +1,20 @@
 # Integration Development
-- **[Integration Development](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template)**
+- **[Building Integration Templates](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template)**
+  - [Basic structure](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template#general-information)
+    - Integration Template
+    - Template Version
+    - Script Template
+  - [Integration script setup](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template#integration-script-setup)
+  - [Scheduling](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template#scheduling)
+
+- **[Integration Scripting](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Scripting)**
+  - [Script step stucture](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Scripting#script-step-stucture)
+  - [Script functions](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Scripting#script-functions)
+    - Basic functions
+    - Browser functions
+    - Macro functions
+- **[Basic Script Functions](https://github.com/NordicScreen/Q-Play_Developer/wiki/Basic-Script-Functions)**
+- **[Browser Script Functions](https://github.com/NordicScreen/Q-Play_Developer/wiki/Browser-Script-Functions)**
 
 # App Development
 - **[App Development](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-Development)**
