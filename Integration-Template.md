@@ -28,7 +28,7 @@ classDiagram
 Where
 
 - The `Integration Template` defines the basic template information, with unique name and id.
-- A `Template Version` defines the global settings and setup (for the version).
+- A `Template Version` defines the global settings and setup.
 - A `Script Template` defines an executable script which can generate resources or perform other integration tasks.
 
 
@@ -49,7 +49,7 @@ Example for creating via the Rest API:
 - `name`: The name of the template must be globally unique.
 - `type`: Is `deprecated` but must be set to `webapi`.
 - `icon`: Icon to represent template and integrations (URL).
-- `icon`: Plain text describing of the integration template in general terms.
+- `description`: Plain text describing of the integration template in general terms.
 
 
 ### Template Version
@@ -67,16 +67,16 @@ Example for creating via the Rest API:
     "version": "1.0",
     "settings": { ... },
     "setup": { ... },
-    "translations": {},
-    "migration": {}
+    "translations": { ... },
+    "migration": { ... }
 }
 ```
 
-- `version`: The version of the template (see [App and integration versioning](Template-Versioning])).
-- `settings`: Global settings specifications (see [App and integration settings](Template-Versioning])).
+- `version`: The version of the app (See [Versioning](https://github.com/NordicScreen/Q-Play_Developer/wiki/Versioning]) documentation).
+- `settings`: Settings specifications (See [App and integration settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings) documentation).
 - `setup`: Global script setup (see [Integration script setup](#integration-script-setup)).
-- `translations`: The version of the template (see [App and integration templates](Template-Versioning])).
-- `migration`: The version of the template (see [App and integration migration](Template-Versioning])).
+- `translations`: Translations for the settings (see [Translations](https://github.com/NordicScreen/Q-Play_Developer/wiki/Translations) documentation]) documentation).
+- `migration`: The version of the template (see [Migration](https://github.com/NordicScreen/Q-Play_Developer/wiki/Migration]) documentation).
 
 
 ### Script Template
@@ -123,6 +123,11 @@ The basic structure of the setup:
     "script_version": "v2.0",
     "script_variation": "default",
     "schedule": { ... },
+    "resources": {
+        "timezone": {
+            "type": "image"
+        }
+    },
     "network": {
         "persisted_cookies": true,
         "timezone": "Europe/Copenhagen",
@@ -143,6 +148,7 @@ The basic structure of the setup:
 - `script_version` **(only in `Template Version`)** Defines which version of the scripting engine to use. Only "v2.0" is currently valid.
 - `script_variation`: **(only in `Script Template`)** Which variation of the script to use.
 - `schedule`: Execution schedule (see [Scheduling](#Scheduling)).
+- `resources`: Pre-defined which resources the script will generate (see [Script resource definition](#script-resource-definition)).
 - `network`: The network section:
     - If `persisted_cookies` is set to `true` cookies will be saved and restored between executions.
     - `timezone` defines the timezone to use in network requests.
@@ -184,3 +190,20 @@ There are 4 types of valid scheduling types:
         "schedule": "0 */2 * * *"
     }
     ```
+
+## Script resource definition
+
+To generate resources the `Script template` must declare which resources it will generate.
+
+In the `resources` section can define one or more resources:
+
+```
+"resources": {
+    "{{identifier}}": {
+        "type": "image" | "data"
+    }
+}
+```
+
+- The `identifier` must be a name which the `App Template` can refer to.
+- The `type` can be either "image" or "data" which will indicate if the image is an image or JSON data.

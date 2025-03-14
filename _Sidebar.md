@@ -13,7 +13,7 @@
     - Script Template
   - [Integration script setup](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template#integration-script-setup)
   - [Scheduling](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template#scheduling)
-
+  - [Script resource definition](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template#script-resource-definition)
 - **[Integration Scripting](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Scripting)**
   - [Script step stucture](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Scripting#script-step-stucture)
   - [Script functions](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Scripting#script-functions)
@@ -25,6 +25,11 @@
 
 ## App Development
 - **[App Development](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-Development)**
+  - [Basic structure](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-Development#basic-structure)
+    - App
+    - App Version
+    - App Template
+    - App Template Version
 
 ## Settings
 - **[App and integration settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings)**
