@@ -1,5 +1,5 @@
 # Integration Development
-- **[Integration Development](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration/Integration-Template)**
+- **[Integration Development](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template)**
 
 # App Development
 - **[App Development](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-Development)**
