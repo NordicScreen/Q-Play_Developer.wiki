@@ -1,12 +1,112 @@
 # Basic Script Functions
 
+- [`sendRequest`](#sendRequest)
+- [`sendSoapRequest`](#sendSoapRequest)
+- [`sleep`](#sleep)
 - [`createObject`](#createobject)
+- [`mathSum`](#mathsum)
+- [`mathSubtract`](#mathsubtract)
+- [`mathMultiply`](#mathmultiply)
+- [`mathDivide`](#mathdivide)
 - [`setVariable`](#setvariable)
 - [`setGlobalVariable`](#setglobalvariable)
+- [`setResult`](#setResult)
+- [`logVariableType`](#logVariableType)
+- [`logVariable`](#logVariable)
+- [`setImageResource`](#setImageResource)
+- [`setDataResource`](#setDataResource)
+- [`triggerError`](#triggerError)
 
 ### `sendRequest`
 
-_COMING SOON_
+Send a HTTP(S) request to an API endpoint.
+
+- Required number of args: 1
+- Return: object
+- Usage:
+    ```
+    {
+        "function": "sendRequest",
+        "args": [
+            "<URL>"                                 # [Required] URL to send the request to.
+            {                                       # [Optional] Options array.
+                "method": <httpMethod>              # [Optional] HTTP Method (eg. get, post, etc).
+                "headers": {}                       # [Optional] Headers to send, in key-value pairs.
+                "params": {}                        # [Optional] Query parameters to add to the URL.
+                "content": {}                       # [Optional] Content to send.
+                "certificate": {                    # [Optional] Request timeout.
+                    "cert": "<text>"                # [Required] Certificate (PEM).
+                    "key": "<text>"                 # [Optional] Private key (PEM).
+                    "passphrase": "<string>"        # [Optional] Private key passphrase.
+                    "ca": "<text>"                  # [Optional] Custom certificate authority (CA).
+                }
+                "timeout": <timeoutInMilliseconds>  # [Optional] Request timeout.
+            }
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+
+### `sendSoapRequest`
+
+Send a HTTP(S) SOAP request to an API endpoint.
+
+- Required number of args: 3
+- Return: object
+- Usage:
+    ```
+    {
+        "function": "sendSoapRequest",
+        "args": [
+            "<URL>"                                 # [Required] URL to send the request to.
+            "<endpoint>"                            # [Required] SOAP endpoint.
+            "<SOAPmethod>"                          # [Required] SOAP method.
+            {                                       # [Optional] Options array.
+                "method": <httpMethod>              # [Optional] HTTP Method (eg. get, post, etc).
+                "headers": {}                       # [Optional] Headers to send, in key-value pairs.
+                "params": {}                        # [Optional] Query parameters to add to the URL.
+                "content": {}                       # [Optional] Content to send.
+                "certificate": {                    # [Optional] Request timeout.
+                    "cert": "<text>"                # [Required] Certificate (PEM).
+                    "key": "<text>"                 # [Optional] Private key (PEM).
+                    "passphrase": "<string>"        # [Optional] Private key passphrase.
+                    "ca": "<text>"                  # [Optional] Custom certificate authority (CA).
+                }
+                "timeout": <timeoutInMilliseconds>  # [Optional] Request timeout.
+            }
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+
+### `sleep`
+
+Pauses the script for a given duration (milliseconds).
+
+- Required number of args: 1
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "sleep",
+        "args": [
+            <timeoutInMilliseconds> # [Required] Number of milliseconds to sleep.
+        ],
+        "order": <order>
+    }
+    ```
+- Example (wait for 5 seconds):
+    ```
+    {
+        "function": "sleep",
+        "args": [
+            5000
+        ],
+        "order": 10
+    }
+    ```
 
 ### `createObject`
 
@@ -37,12 +137,136 @@ Create an object and store it in a scope variable.
     }
     ```
 
+### `mathSum`
+
+Summarize two numbers.
+
+- Required number of args: 2
+- Return: number
+- Usage:
+    ```
+    {
+        "function": "mathSum",
+        "args": [
+            "<number>" # [Required] First number.
+            "<number>" # [Required] Second number.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "mathSum",
+        "args": [
+            "${variable.name}",
+            100
+        ],
+        "as": "calcResult",
+        "order": 10
+    }
+    ```
+
+### `mathSubtract`
+
+Subtracts two numbers.
+
+- Required number of args: 2
+- Return: number
+- Usage:
+    ```
+    {
+        "function": "mathSubtract",
+        "args": [
+            "<number>" # [Required] First number.
+            "<number>" # [Required] Second number.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "mathSubtract",
+        "args": [
+            "${variable.name}",
+            100
+        ],
+        "as": "calcResult",
+        "order": 10
+    }
+    ```
+
+### `mathMultiply`
+
+Multiply two numbers.
+
+- Required number of args: 2
+- Return: number
+- Usage:
+    ```
+    {
+        "function": "mathMultiply",
+        "args": [
+            "<number>" # [Required] First number.
+            "<number>" # [Required] Second number.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "mathMultiply",
+        "args": [
+            "${variable.name}",
+            100
+        ],
+        "as": "calcResult",
+        "order": 10
+    }
+    ```
+
+### `mathDivide`
+
+Divides two numbers.
+
+- Required number of args: 2
+- Return: number
+- Usage:
+    ```
+    {
+        "function": "mathDivide",
+        "args": [
+            "<number>", # [Required] First number.
+            "<number>"  # [Required] Second number.
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "mathDivide",
+        "args": [
+            "${variable.name}",
+            100
+        ],
+        "as": "calcResult",
+        "order": 10
+    }
+    ```
+
 ### `setVariable`
 
 Assigns a value to a scope variable.
 
 - Required number of args: 1
-- Return: number
+- Return: unknown
 - Usage:
     ```
     {
@@ -70,7 +294,7 @@ Assigns a value to a scope variable.
 Assigns a value to a global variable.
 
 - Required number of args: 1
-- Return: number
+- Return: unknown
 - Usage:
     ```
     {
@@ -95,4 +319,143 @@ Assigns a value to a global variable.
 
 ### `setResult`
 
-_COMING SOON_
+Set result, used as return type of macros and live script resources.
+
+- Required number of args: 1
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "setResult",
+        "args": [
+            "<value>" # [Required] The value to return.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "setResult",
+        "args": [
+            "${response.data}$"
+        ],
+        "order": 10
+    }
+
+### `logVariableType`
+
+Log the type of a variable to the script log.
+
+- Required number of args: 1
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "logVariableType",
+        "args": [
+            "<value>" # [Required] The variable which type to log.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "logVariableType",
+        "args": [
+            "${variable}$"
+        ],
+        "order": 10
+    }
+
+### `logVariable`
+
+Log the type of a variable to the script log.
+
+- Required number of args: 1
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "logVariable",
+        "args": [
+            "<value>" # [Required] The variable to log.
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "logVariable",
+        "args": [
+            "${variable}$"
+        ],
+        "order": 10
+    }
+
+### `setImageResource`
+
+Set integration image resource from previously downloaded or generated image.
+
+- Required number of args: 2
+- Return: none
+- Usage:
+    ```
+    {
+        "<resource>"       # [Required] The integration resource identifier.
+        "<imageVariable>"  # [Required] The downloaded or generated image.
+    }
+    ```
+
+See [Integration script setup
+](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template#integration-script-setup).
+
+### `setDataResource`
+
+Set integration data resource from previously fetched data.
+
+- Required number of args: 2
+- Return: none
+- Usage:
+    ```
+    {
+        "<resource>"       # [Required] The integration resource identifier.
+        "<dataVariable>"   # [Required] The fetched data.
+    }
+    ```
+
+See [Integration script setup
+](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template#integration-script-setup).
+
+### `triggerError`
+
+Triggers a script error, used with conditions.
+
+- Required number of args: 0
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "triggerError",
+        "args": [
+            "<message>" # [Optional] Error message.
+        ],
+        "condition": { ... },
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "triggerError",
+        "args": [
+            "Variable is not numeric"
+        ],
+        "condition": {
+            "value": "${variable}",
+            "operator": "isNumeric"
+        },
+        "order": 10
+    }
