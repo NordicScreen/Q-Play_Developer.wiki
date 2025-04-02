@@ -3,7 +3,6 @@
 - [`goto`](#goto)
 - [`reload`](#reload)
 - [`setViewport`](#setviewport)
-- [`sleep`](#sleep)
 - [`waitForSelector`](#waitforselector)
 - [`waitForNetworkIdle`](#waitfornetworkidle)
 - [`click`](#click)
@@ -112,33 +111,6 @@ Reloads the current page.
         "args": [
             800,
             ${height}
-        ],
-        "order": 10
-    }
-    ```
-
-### `sleep`
-
-Pauses the script for a given duration (milliseconds).
-
-- Required number of args: 1
-- Return: none
-- Usage:
-    ```
-    {
-        "function": "sleep",
-        "args": [
-            <timeoutInMilliseconds> # [Required] Number of milliseconds to sleep.
-        ],
-        "order": <order>
-    }
-    ```
-- Example (wait for 5 seconds):
-    ```
-    {
-        "function": "sleep",
-        "args": [
-            5000
         ],
         "order": 10
     }
