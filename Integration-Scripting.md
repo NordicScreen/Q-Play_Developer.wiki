@@ -8,18 +8,20 @@ Each script steps are structured as the following:
 
 ```
 {
-    function: string;
-    args?: Array<unknown>;
-    condition?: IntegrationScriptCondition;
-    as?: string;
-    frame?: string;
-    order: number;
+    function: <string>
+    args?: <array>
+    condition?: <object>
+    on_error?: <object>
+    as?: <string>
+    frame?: <string>
+    order: <number>
 }
 ```
 
 - The `function` value defines which function the step is invoking (See the [Script functions](#script-functions)).
 - The `args` array should contain the function arguments.
 - If the `condition` fails, the step will be skipped. See [Step conditions]
+- The `on_error` allows for a simple error handling for the function (See the [Error handling](#function-error-handling)).
 - If `as` is set, the return value of the function will be stored in this scope variable (overwriting).
 - The selector for the iframe in which the function should operate.
 - The `order` defines the order in which the steps are executed. Avoiding having duplicate values is not required, but recommended.
@@ -30,9 +32,9 @@ A condition has 1-3 arguments:
 
     ```
     condition: {
-        value: string;
-        operator?: "!" | "!=" | "=" | "==" | ">" | "<" | ">=" | "<=" | "elementExists" | "elementNotExists" | "isNumeric" | "notNumeric";
-        compare?: string;
+        value: <string>
+        operator?: <"!" | "!=" | "=" | "==" | ">" | "<" | ">=" | "<=" | "elementExists" | "elementNotExists" | "isNumeric" | "notNumeric">
+        compare?: <string>
     }
     ```
 Where:
@@ -43,6 +45,23 @@ Where:
     - The `elementNotExists` operator will work by checking if the selector in `value` does _NOT_ exists on the page or frame.
     - The `isNumeric` operator will work by checking if the `value` is numeric.
     - The `notNumeric` operator will work by checking if the `value` is _NOT_ numeric.
+
+## Function `error-handling`
+
+Each script steps are structured as the following:
+
+```
+on_error: {
+    handle: <"ignore" | "retry">
+    count?: <numberOfRetries>
+    delay?: <delayInMilliseconds>
+}
+```
+Where:
+
+- `handle` defines if error should be ignored or retired.
+- `count` sets the number of retries to try before propagating the error.
+- `delay` sets an amount of milliseconds to wait between retries.
 
 ## Script functions
 
