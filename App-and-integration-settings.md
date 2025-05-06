@@ -66,7 +66,8 @@ Extra properties to use with the `select` setting
     "options": [
         {
             "label": "First option",
-            "value": "1"
+            "value": "1",
+            "paid_level": 1
         },
         {
             "label": "Second option",
@@ -74,6 +75,8 @@ Extra properties to use with the `select` setting
         }
     ]
     ```
+
+_The `paid_level` attribute prevents customers in using this option, without a subscription that adds this level or higher._
 
 ### Advanced select settings
 
