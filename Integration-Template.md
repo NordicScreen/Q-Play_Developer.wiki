@@ -54,11 +54,11 @@ Example for creating via the Rest API:
 
 ### Template Version
 
-A template version defines the global setings and setup of a specific version of the integration template.
+A template version defines the global settings and setup of a specific version of the integration template.
 
-When created it will not imidiatly become available to other than the developer account it is created on. Once approved by NordicScreen, it will become available.
+When created it will not immediately become available to other than the developer account it is created on. Once approved by NordicScreen, it will become available.
 
-Note that only one unapproved version can exist at a time for the `Integration Template` and can be refered to as a draft.
+Note that only one unapproved version can exist at a time for the `Integration Template` and can be referred to as a draft.
 
 Example for creating via the Rest API:
 
@@ -112,7 +112,7 @@ Example for creating via the Rest API:
 
 ## Integration script setup
 
-The setup is used to setup the script engine and setup the envionment before the script is executed.
+The setup is used to setup the script engine and setup the environment before the script is executed.
 
 The global `setup` on the `Template Version` works as the base for all `Script Templates`. When executed, the two setups will be merged, with `Script Template` setup overriding keys in the `Template Version` setup. 
 
