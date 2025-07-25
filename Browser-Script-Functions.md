@@ -25,6 +25,7 @@
 - [`authMicrosoftSSO`](#authmicrosoftsso)
 - [`authGitHubSSO`](#authgithubsso)
 - [`authAmazonSSO`](#authamazonsso)
+- [`selectFunction`](#selectfunction)
 
 
 ### `goto`
@@ -739,5 +740,46 @@ Macro that handles login on Amazon's SSO login page.
             "${secretPassword}"
         ],
         "order": 10
+    }
+    ```
+### `selectFunction`
+
+Selects one or more options in an HTML `<select>` (dropdown or multi-select).
+
+- Required number of args: 2
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "browser:selectOption",
+        "args": [
+            "<selector>",      [Required] CSS selector for the `<select>` element.
+            "<value(s)>"       [Required] Value or array of values to select (matches the `<option value=\"...\">`).
+        ],
+        "order": <order>
+    }
+    ```
+
+- Example (Single Select):
+    ```
+    {
+        "function": "browser:selectOption",
+        "args": [
+            "#dropdown",  
+            "1"           
+        ],
+        "order": 20
+    }
+    ```
+
+- Example (Multi Select):
+    ```
+    {
+        "function": "browser:selectOption",
+        "args": [
+            "#multi-select",         
+            ["red", "blue", "green"] 
+        ],
+        "order": 30
     }
     ```
