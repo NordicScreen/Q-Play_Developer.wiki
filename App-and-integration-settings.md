@@ -44,7 +44,7 @@ Example of a setting:
 - `description`: Short description of the setting.
 - `order`: The order which the setting should be 
 - `conditions`: Optional condition (see [Making Settings Conditional](#making-settings-conditional) documentation]) documentation).
-
+- `post_created`: If the setting should only be visible after the integration has been created, if the setting is required and the integration has not been created, then it will be ignored.
 
 
 ### Range slider settings
@@ -96,6 +96,22 @@ Extra properties to use with the `media_library` setting
 - `mime_group`: Full mime-type (eg. `image/png`) or group (eg. `image`, `video`, etc)
     ```
 
+### Redirect settings
+
+This setting displays a button, that on click will redirect the user to the specified URL.
+
+If the setting should have a value, then the url redirected to, should redirect back to `app.q-play.io/integration/manage?state=<integration_id>&<query_param_key>=<value>`.
+
+To get the `integration_id` use the `post_created` setting option, and add the `integration_id` to the redirect url using `${integration_id}`, then it will be replaced with the actual value.
+
+Extra properties to use with the `redirect` setting:
+
+- `button_text`: The text to display on the button.
+- `button_variant`: The variant of the button, can be `primary` or `secondary`, default is `primary`.
+- `button_size`: The size of the button, can be `small`, `normal`, default is `normal`.
+- `button_url`: The URL to redirect to.
+- `query_param_key`: The query param key, that should be used as the value for the setting.
+
 
 ## Making Settings Conditional
 
@@ -112,7 +128,7 @@ To add conditions to a setting:
    - **`value`**: Specifies the value the referenced setting must have for the condition to be met.
 
 ### Behavior of Conditional Settings
-- **`hide`**: The setting will not be visible unless the condition is satisfied.
+- **`hide`**: The setting will not be visible unless the condition is satisfied, required will be ignored if the setting is hidden.
 - **`disable`**: The setting will be visible but inactive until the condition is satisfied.
 
 ### Example
