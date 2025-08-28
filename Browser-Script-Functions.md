@@ -26,6 +26,7 @@
 - [`authGitHubSSO`](#authgithubsso)
 - [`authAmazonSSO`](#authamazonsso)
 - [`selectFunction`](#selectfunction)
+- [`pageHTMLInject`](#pagehtmlinject)
 
 
 ### `goto`
@@ -781,5 +782,40 @@ Selects one or more options in an HTML `<select>` (dropdown or multi-select).
             ["red", "blue", "green"] 
         ],
         "order": 30
+    }
+    ```
+
+### `pageHTMLInject`
+
+Injects HTML into the page, this overrides any existing content on the page.
+
+- Required number of args: 2
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "browser:pageHTMLInject",
+        "args": [
+            "<html>"                                # [Required] HTML to inject into the page, this overrides any existing content.
+            {                                       # [Required] Options object.
+                "timeout": <timeoutInMilliseconds>, # [Optional] Timeout in milliseconds. It is recommended to set a timeout.
+                "waitUntil": <lifecycleEvent>       # [Optional] Wait until specific puppeteer life cycle event.
+            }
+        ],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "browser:pageHTMLInject",
+        "args": [
+            "<html><body><h1>Hello World</h1></body></html>",
+            {
+                "timeout": 10000,
+                "waitUntil": "domcontentloaded"
+            }
+        ],
+        "order": 10
     }
     ```
