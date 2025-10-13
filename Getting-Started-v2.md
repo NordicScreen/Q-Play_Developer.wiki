@@ -70,7 +70,7 @@ Static/Dynamic Content            Data Resources (APIs, Web Captures)
 ```
 
 **Key Components:**
-- **Scripts**: Define how to fetch data (WebAPI, WebCapture, etc.)
+- **Scripts**: Define how to fetch data (WebAPI, etc.)
 - **Scheduling**: When to fetch data (cron expressions)
 - **Output Mapping**: How to structure the fetched data
 - **Parameters**: Configurable values (API keys, cities, etc.)
@@ -249,7 +249,6 @@ Template Access: data.settings
 | Script Type | Purpose | Use Cases |
 |-------------|---------|-----------|
 | **webapi** | HTTP API calls | REST APIs, JSON data, weather services |
-| **webcapture** | Screenshot websites | Web page captures, dashboards |
 | **browser** | Browser automation | Complex interactions, form filling |
 
 **WebAPI Script Example:**
@@ -274,27 +273,6 @@ Template Access: data.settings
 }
 ```
 
-**WebCapture Script Example:**
-```json
-{
-    "capture_dashboard": {
-        "type": "webcapture",
-        "url": "https://dashboard.example.com",
-        "viewport": {
-            "width": 1920,
-            "height": 1080
-        },
-        "wait_for": "#main-content",
-        "schedule": {
-            "interval": 1800,
-            "enabled": true
-        },
-        "output": {
-            "dashboard_image": "screenshot"
-        }
-    }
-}
-```
 
 > 📖 **Deep Dive**: [Integration Scripting](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Scripting)
 
@@ -864,7 +842,6 @@ Here's a complete example based on a production app:
 
 ### Use Cases & Examples
 - **[Data App Use Case](https://github.com/NordicScreen/Q-Play_Developer/wiki/Use-Case-%E2%80%90-Data-App)** - Building data-driven apps
-- **[WebCapture App Use Case](https://github.com/NordicScreen/Q-Play_Developer/wiki/Use-Case-%E2%80%90-WebCapture-App)** - Screen capture apps
 - **[Webpage App Use Case](https://github.com/NordicScreen/Q-Play_Developer/wiki/Use-Case-%E2%80%90-Webpage-App)** - Web page display apps
 
 ### Development Tools

@@ -79,7 +79,7 @@ A list of functions can be found at the [Basic Script Functions](https://github.
 
 ### Browser functions
 
-A comprehensive set of browser automation functions is available for WebCapture scripts.
+A comprehensive set of browser automation functions is available for integration scripts.
 
 Keep in mind that browser functions must be prefixed with `browser:` in scripts and the browser lifecycle must be managed by the developer.
 
