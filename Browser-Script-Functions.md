@@ -1,7 +1,11 @@
 # Browser Script Functions
 
+- [`open`](#open)
+- [`close`](#close)
 - [`goto`](#goto)
 - [`reload`](#reload)
+- [`capture`](#capture)
+- [`logUrl`](#logurl)
 - [`setViewport`](#setviewport)
 - [`waitForSelector`](#waitforselector)
 - [`waitForNetworkIdle`](#waitfornetworkidle)
@@ -25,9 +29,56 @@
 - [`authMicrosoftSSO`](#authmicrosoftsso)
 - [`authGitHubSSO`](#authgithubsso)
 - [`authAmazonSSO`](#authamazonsso)
-- [`selectFunction`](#selectfunction)
+- [`selectOption`](#selectOption)
 - [`pageHTMLInject`](#pagehtmlinject)
 
+
+### `open`
+
+Opens a new browser instance with specified configuration.
+
+- Required number of args: 0
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "browser:open",
+        "args": [],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "browser:open",
+        "args": [],
+        "order": 1
+    }
+    ```
+- Note: Browser configuration is controlled by the integration setup's `browser` and `network` settings.
+
+### `close`
+
+Closes the current browser instance.
+
+- Required number of args: 0
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "browser:close",
+        "args": [],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "browser:close",
+        "args": [],
+        "order": 100
+    }
+    ```
 
 ### `goto`
 
@@ -74,6 +125,92 @@ Reloads the current page.
     ```
     {
         "function": "reload",
+        "args": [],
+        "order": 10
+    }
+    ```
+### `capture`
+
+Takes a screenshot of the current page or a specific element.
+
+- Required number of args: 1
+- Return: string (file path)
+- Usage:
+    ```
+    {
+        "function": "browser:capture",
+        "args": [
+            {                                       # [Required] Options object.
+                "element": "<selector>",            # [Optional] CSS selector for element to capture.
+                "clip_x": <xPosition>,              # [Optional] X position for clipping (requires clip_w and clip_h).
+                "clip_y": <yPosition>,              # [Optional] Y position for clipping (requires clip_w and clip_h).
+                "clip_w": <width>,                  # [Optional] Width for clipping (requires clip_w).
+                "clip_h": <height>"                 # [Optional] Height for clipping (requires clip_w).
+            }
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example (capture full page):
+    ```
+    {
+        "function": "browser:capture",
+        "args": [
+            {}
+        ],
+        "as": "screenshotPath",
+        "order": 10
+    }
+    ```
+- Example (capture specific element):
+    ```
+    {
+        "function": "browser:capture",
+        "args": [
+            {
+                "element": "#main-content"
+            }
+        ],
+        "as": "elementScreenshot",
+        "order": 20
+    }
+    ```
+- Example (capture clipped area):
+    ```
+    {
+        "function": "browser:capture",
+        "args": [
+            {
+                "clip_x": 100,
+                "clip_y": 200,
+                "clip_w": 800,
+                "clip_h": 600
+            }
+        ],
+        "as": "clippedScreenshot",
+        "order": 30
+    }
+    ```
+
+### `logUrl`
+
+Logs the current page URL to the script log.
+
+- Required number of args: 0
+- Return: none
+- Usage:
+    ```
+    {
+        "function": "browser:logUrl",
+        "args": [],
+        "order": <order>
+    }
+    ```
+- Example:
+    ```
+    {
+        "function": "browser:logUrl",
         "args": [],
         "order": 10
     }
@@ -743,7 +880,7 @@ Macro that handles login on Amazon's SSO login page.
         "order": 10
     }
     ```
-### `selectFunction`
+### `selectOption`
 
 Selects one or more options in an HTML `<select>` (dropdown or multi-select).
 
