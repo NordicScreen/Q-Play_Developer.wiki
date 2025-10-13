@@ -1,10 +1,10 @@
 # Integration Scripting
 
-Integrtion scripts consists of an ordered sequence of steps to be executed.
+Integration scripts consist of an ordered sequence of steps to be executed by the Q-Play platform. These scripts can generate resources (images or data) that are consumed by Q-Play applications.
 
-## Script step stucture
+## Script step structure
 
-Each script steps are structured as the following:
+Each script step is structured as follows:
 
 ```
 {
@@ -20,11 +20,11 @@ Each script steps are structured as the following:
 
 - The `function` value defines which function the step is invoking (See the [Script functions](#script-functions)).
 - The `args` array should contain the function arguments.
-- If the `condition` fails, the step will be skipped. See [Step conditions]
-- The `on_error` allows for a simple error handling for the function (See the [Error handling](#function-error-handling)).
-- If `as` is set, the return value of the function will be stored in this scope variable (overwriting).
-- The selector for the iframe in which the function should operate.
-- The `order` defines the order in which the steps are executed. Avoiding having duplicate values is not required, but recommended.
+- If the `condition` fails, the step will be skipped. See [Step conditions](#the-step-condition).
+- The `on_error` allows for simple error handling for the function (See the [Error handling](#function-error-handling)).
+- If `as` is set, the return value of the function will be stored in this scope variable (overwriting any existing value).
+- The `frame` property specifies the selector for the iframe in which the function should operate.
+- The `order` defines the order in which the steps are executed. Avoiding duplicate values is not required, but recommended for clarity.
 
 ## The step `condition`
 
@@ -39,16 +39,20 @@ A condition has 1-3 arguments:
     ```
 Where:
 
-- `value` is the property for the condition.
-- If the `operator` is executed on the `value` and `compare`,
-    - The `elementExists` operator will work by checking if the selector in `value` exists on the page or frame.
-    - The `elementNotExists` operator will work by checking if the selector in `value` does _NOT_ exists on the page or frame.
-    - The `isNumeric` operator will work by checking if the `value` is numeric.
-    - The `notNumeric` operator will work by checking if the `value` is _NOT_ numeric.
+- `value` is the property or variable to evaluate in the condition.
+- `operator` defines the comparison operation to perform:
+    - `elementExists`: Checks if the selector in `value` exists on the page or frame
+    - `elementNotExists`: Checks if the selector in `value` does NOT exist on the page or frame
+    - `isNumeric`: Checks if the `value` is numeric
+    - `notNumeric`: Checks if the `value` is NOT numeric
+    - `=`, `==`: Equality comparison with `compare` value
+    - `!=`, `!`: Inequality comparison with `compare` value
+    - `>`, `<`, `>=`, `<=`: Numeric comparison with `compare` value
+- `compare` is the value to compare against (used with comparison operators)
 
-## Function `error-handling`
+## Function error handling
 
-Each script steps are structured as the following:
+Error handling for script steps is configured as follows:
 
 ```
 on_error: {
@@ -59,9 +63,9 @@ on_error: {
 ```
 Where:
 
-- `handle` defines if error should be ignored or retired.
-- `count` sets the number of retries to try before propagating the error.
-- `delay` sets an amount of milliseconds to wait between retries.
+- `handle` defines if the error should be ignored or retried.
+- `count` sets the number of retries to attempt before propagating the error.
+- `delay` sets the amount of milliseconds to wait between retries.
 
 ## Script functions
 
@@ -75,21 +79,21 @@ A list of functions can be found at the [Basic Script Functions](https://github.
 
 ### Browser functions
 
-A set of browser functions is also available, 
+A comprehensive set of browser automation functions is available for WebCapture scripts.
 
-Keep in mind that browser functions must be prefixed with `browser:` in scripts and the browser must be managed by the developer.
+Keep in mind that browser functions must be prefixed with `browser:` in scripts and the browser lifecycle must be managed by the developer.
 
-This means that the `browser:open` must be executed to open the browser, and `browser:close` must be executed to close the browser.
+This means that `browser:open` must be executed to open the browser, and `browser:close` must be executed to close the browser.
 
-A list of browser functions can be found at the [Browser Script Functions](https://github.com/NordicScreen/Q-Play_Developer/wiki/Browser-Script-Functions) section.
+A complete list of browser functions can be found in the [Browser Script Functions](https://github.com/NordicScreen/Q-Play_Developer/wiki/Browser-Script-Functions) section.
 
 ### Macro functions
 
 Macro functions can be defined either in the `Template Version` or in the `Script Template`'s setup section.
 
-A macro function is simular to scripts and consist of a named set of script steps. This function can be invoked from the main script by prefixing the name with `exec:<macro-name>`.
+A macro function is similar to scripts and consists of a named set of script steps. This function can be invoked from the main script by prefixing the name with `exec:<macro-name>`.
 
-A macro function can return a value or data by using the `setResult` function, which then can be set as a variable with the `as` prioerty of the script step.
+A macro function can return a value or data by using the `setResult` function, which then can be stored as a variable with the `as` property of the script step.
 
 **Macros also have the unique feature of being able to loop.**
 

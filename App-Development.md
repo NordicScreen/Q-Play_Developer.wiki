@@ -27,7 +27,7 @@ classDiagram
 
     `App` "1" o-- "*" `App Version`: version of
     `App Template` "1" o-- "*" `App Template Version`: scripts
-    `App` "1" o-- "*" `App Template`: templates
+    `App Version` "1" o-- "*" `App Template`: templates
 ```
 
 Where

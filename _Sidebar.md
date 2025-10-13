@@ -7,7 +7,7 @@
 
 ## Integration Development
 - **[Building Integration Templates](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template)**
-  - [Basic structure](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template#general-information)
+  - [Basic structure](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template#basic-structure)
     - Integration Template
     - Template Version
     - Script Template
@@ -15,7 +15,7 @@
   - [Scheduling](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template#scheduling)
   - [Script resource definition](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template#script-resource-definition)
 - **[Integration Scripting](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Scripting)**
-  - [Script step stucture](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Scripting#script-step-stucture)
+  - [Script step structure](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Scripting#script-step-structure)
   - [Script functions](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Scripting#script-functions)
     - Basic functions
     - Browser functions

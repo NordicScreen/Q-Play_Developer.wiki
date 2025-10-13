@@ -1,8 +1,10 @@
 # Building Integration Templates
 
+Integration templates define the structure and behavior of integrations that can be created and executed by the Q-Play platform. Templates provide a reusable framework for creating integrations that generate resources for Q-Play applications.
+
 ## Basic structure
 
-The basic structure of integration templates:
+The basic structure of integration templates follows a hierarchical model:
 
 ```mermaid
 ---
@@ -25,10 +27,10 @@ classDiagram
     `Template Version` "1" o-- "*" `Script Template`: scripts
 ```
 
-Where
+Where:
 
 - The `Integration Template` defines the basic template information, with unique name and id.
-- A `Template Version` defines the global settings and setup.
+- A `Template Version` defines the global settings and setup for a specific version of the template.
 - A `Script Template` defines an executable script which can generate resources or perform other integration tasks.
 
 
@@ -46,10 +48,10 @@ Example for creating via the Rest API:
 }
 ```
 
-- `name`: The name of the template must be globally unique.
-- `type`: Is `deprecated` but must be set to `webapi`.
-- `icon`: Icon to represent template and integrations (URL).
-- `description`: Plain text describing of the integration template in general terms.
+- `name`: The name of the template must be globally unique across all templates.
+- `type`: Is deprecated but must be set to `webapi` for compatibility.
+- `icon`: URL to an icon that represents the template and integrations created from it.
+- `description`: Plain text description of the integration template in general terms.
 
 
 ### Template Version
@@ -72,11 +74,11 @@ Example for creating via the Rest API:
 }
 ```
 
-- `version`: The version of the app (See [Versioning](https://github.com/NordicScreen/Q-Play_Developer/wiki/Versioning) documentation).
+- `version`: The version of the template (See [Versioning](https://github.com/NordicScreen/Q-Play_Developer/wiki/Versioning) documentation).
 - `settings`: Settings specifications (See [App and integration settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings) documentation).
 - `setup`: Global script setup (see [Integration script setup](#integration-script-setup)).
-- `translations`: Translations for the settings (see [Translations](https://github.com/NordicScreen/Q-Play_Developer/wiki/Translations) documentation]) documentation).
-- `migration`: The version of the template (see [Migration](https://github.com/NordicScreen/Q-Play_Developer/wiki/Migration) documentation).
+- `translations`: Translations for the settings (see [Translations](https://github.com/NordicScreen/Q-Play_Developer/wiki/Translations) documentation).
+- `migration`: Migration configuration for the template (see [Migration](https://github.com/NordicScreen/Q-Play_Developer/wiki/Migration) documentation).
 
 
 ### Script Template
@@ -106,13 +108,13 @@ Example for creating via the Rest API:
 - `name`: The displayed name of the script template.
 - `mime_type`: Is still required, but is no longer used (deprecated).
 - `settings`: Settings specifications (See [App and integration settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings) documentation).
-- `setup`: see [Integration script setup](#integration-script-setup).
-- `script`: The executable script variations (see [Script Steps Specifications]()).
+- `setup`: Script-specific setup configuration (see [Integration script setup](#integration-script-setup)).
+- `script`: The executable script variations (see [Script Steps Specifications](https://github.com/NordicScreen/Q-Play_Developer/wiki/Script-Steps-Specifications)).
 
 
 ## Integration script setup
 
-The setup is used to setup the script engine and setup the environment before the script is executed.
+The setup is used to configure the script engine and environment before the script is executed.
 
 The global `setup` on the `Template Version` works as the base for all `Script Templates`. When executed, the two setups will be merged, with `Script Template` setup overriding keys in the `Template Version` setup. 
 
