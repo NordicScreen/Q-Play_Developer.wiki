@@ -1,7 +1,7 @@
 # [Home](https://github.com/NordicScreen/Q-Play_Developer/wiki)
 ## Development
   - [Getting started](https://github.com/NordicScreen/Q-Play_Developer/wiki/Development#getting-started)
-  - [Developing with Q-Play](https://github.com/NordicScreen/Q-Play_Developer/wiki/Integration-Template#general-information)
+  - [Developing with Q-Play](https://github.com/NordicScreen/Q-Play_Developer/wiki/Development##developing-with-q-play)
     - Working with Postman and Rest API
     - Testing in Q-Play
 
