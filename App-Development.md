@@ -186,8 +186,7 @@ Example
 
 _UNDER DEVELOPMENT_
 
-Web apps support metadata to control the values of individual settings. To make a setting controllable by metadata:
-- Add a `metadata` field to the setting when creating the web app.
+Apps suppport metadta to control the values of individual settings. To make a setting controllable by metadata:
 - Set the value of the `metadata` field to the key of the metadata that should override the setting’s value.
 
 Ensure the value of the `metadata` field contains only the following characters: `a-z`, `0-9`, `-`, or `_`.
