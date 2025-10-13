@@ -17,7 +17,7 @@ To create a new integration template use the following structure:
 ```
 
 - _For documentation of the `settings`, see [General app and integration settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings)_
-- _For documentation of the `translations`, see [App translations](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-Translations)_
+- _For documentation of the `translations`, see [Translations](https://github.com/NordicScreen/Q-Play_Developer/wiki/Translations)_
 
 
 ### Integration template `setup`

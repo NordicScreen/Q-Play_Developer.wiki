@@ -31,8 +31,10 @@
     - App Template
     - App Template Version
 
-## Settings
+## Settings, versions & translations
 - **[App and integration settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings)**
+- **[App and integration translations](https://github.com/NordicScreen/Q-Play_Developer/wiki/Translations)**
+- **[App and integration versioning](https://github.com/NordicScreen/Q-Play_Developer/wiki/Versioning)**
 
 ## Use Cases
 - [General](https://github.com/NordicScreen/Q-Play_Developer/wiki/Use-Case-%E2%80%90-General)
