@@ -30,6 +30,7 @@
     - App Version
     - App Template
     - App Template Version
+- [Text Scaling & Responsiveness](https://github.com/NordicScreen/Q-Play_Developer/wiki/Text-&-App-Scaling)
 
 ## General
 - **[Settings](https://github.com/NordicScreen/Q-Play_Developer/wiki/App-and-integration-settings)**
