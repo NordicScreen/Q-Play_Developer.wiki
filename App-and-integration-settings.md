@@ -1,27 +1,7 @@
-# ⚙️ App and Integration Settings Reference
-
-> Complete guide to configuring user-customizable settings in Q-Play applications
-
-
 ## 🎯 Settings Overview
 
-Settings in Q-Play allow end users to customize apps without requiring code changes. There are three levels of settings hierarchy:
+Settings in Q-Play allow end users to customize apps without requiring code changes.
 
-> ⚠️ **Implementation Status**: This documentation reflects the current Q-Play-M implementation. Features marked with warning notes are either not yet implemented or have limited functionality. Always test settings in the Q-Play developer UI to verify current capabilities.
-
-```mermaid
-graph TD
-    A[App Settings<br/>🏪 Global Configuration] --> AT[App Template Settings<br/>🎨 Display Options]
-    IT[Integration Settings<br/>🔧 Data Source Config] --> I[Integration Instance<br/>⚡ User Values]
-    
-    AT --> Display[📺 Final Display]
-    I --> Display
-    
-    style A fill:#f3e5f5
-    style AT fill:#e8f5e8  
-    style IT fill:#e3f2fd
-    style Display fill:#fff3e0
-```
 
 ### Settings Hierarchy
 
