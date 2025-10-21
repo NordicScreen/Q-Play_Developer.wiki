@@ -1,15 +1,15 @@
-## 🎯 Settings Overview
+## Settings Overview
 
 Settings in Q-Play allow end users to customize apps without requiring code changes.
 
 
 ### Settings Hierarchy
 
-1. **🏪 App Settings** - Global settings that apply to all App Templates
-2. **🎨 App Template Settings** - Display-specific configuration options
-3. **🔧 Integration Settings** - Data source configuration (API keys, URLs, etc.)
+1. **App Settings** - Global settings that apply to all App Templates
+2. **App Template Settings** - Display-specific configuration options
+3. **Integration Settings** - Data source configuration (API keys, URLs, etc.)
 
-## 📋 Setting Structure
+## Setting Structure
 
 ### Complete Setting Object
 ```json
@@ -70,7 +70,7 @@ Settings in Q-Play allow end users to customize apps without requiring code chan
 | `fixed` | boolean | Whether the setting value is fixed | `true`, `false` |
 | `metadata` | string | Additional metadata for the setting | Any additional information |
 
-## 🎨 Setting Types
+## Setting Types
 
 ### Text Input Types
 
@@ -1305,10 +1305,6 @@ Group related settings:
 2. **🎨 App Templates** - [App Template Development](./App-Template-Development)
 3. **🌍 Translations** - [App Translations](./App-Translations)
 
-### Practical Examples
-1. **💡 Use Cases** - [Examples and Use Cases](./Examples-and-Use-Cases)
-2. **🌐 Website App** - [Use Case - Webpage App](./Use-Case-Webpage-App)
-3. **📊 Data Dashboard** - [Use Case - Data App](./Use-Case-Data-App)
 
 ---
 
