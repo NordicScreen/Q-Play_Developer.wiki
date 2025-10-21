@@ -8,11 +8,11 @@
 - [Best Practices](#best-practices)
 - [Troubleshooting](#troubleshooting)
 
-## 🎯 Overview
+## Overview
 
 The Q-Play media library system allows users to upload and manage media files (images, videos, documents) that can be used in app templates. When you add a media library setting to your app, users can select files from their media library, and your template can access detailed information about those files.
 
-## 📁 Media Library Settings
+## Media Library Settings
 
 ### Setting Configuration
 
