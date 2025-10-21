@@ -1309,6 +1309,3 @@ Group related settings:
 ---
 
 > 💡 **Pro Tip:** Great settings make apps configurable without being overwhelming. Start simple, then add advanced options as needed!
-
----
-*Last updated: January 2025*
