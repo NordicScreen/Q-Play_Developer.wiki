@@ -1,21 +1,39 @@
-## Settings Overview
+# ⚙️ App and Integration Settings Reference
 
-Settings in Q-Play allow end users to customize apps without requiring code changes.
+> Complete guide to configuring user-customizable settings in Q-Play applications
 
+## 🎯 Settings Overview
+
+Settings in Q-Play allow end users to customize apps without requiring code changes. There are three levels of settings hierarchy:
+
+```mermaid
+graph TD
+    A[App Settings<br/>🏪 Global Configuration] --> AT[App Template Settings<br/>🎨 Display Options]
+    IT[Integration Settings<br/>🔧 Data Source Config] --> I[Integration Instance<br/>⚡ User Values]
+    
+    AT --> Display[📺 Final Display]
+    I --> Display
+    
+    style A fill:#f3e5f5
+    style AT fill:#e8f5e8  
+    style IT fill:#e3f2fd
+    style Display fill:#fff3e0
+```
 
 ### Settings Hierarchy
 
-1. **App Settings** - Global settings that apply to all App Templates
-2. **App Template Settings** - Display-specific configuration options
-3. **Integration Settings** - Data source configuration (API keys, URLs, etc.)
+1. **🏪 App Settings** - Global settings that apply to all App Templates
+2. **🎨 App Template Settings** - Display-specific configuration options
+3. **🔧 Integration Settings** - Data source configuration (API keys, URLs, etc.)
 
-## Setting Structure
+## 📋 Setting Structure
 
 ### Complete Setting Object
+
 ```json
 {
   "key": "setting_identifier",
-  "type": "string|text|password|boolean|integer|decimal|number|range|select|advanced_select|color|media_library|redirect_button",
+  "type": "string|text|password|boolean|integer|decimal|range|select|advanced_select|color|media_library|redirect_button",
   "label": "Display Name",
   "default": "default_value",
   "required": true|false,
@@ -27,56 +45,52 @@ Settings in Q-Play allow end users to customize apps without requiring code chan
   "alignment": "left|center|right",
   "description": "Helpful description for users",
   "order": 1,
-  "post_created": true|false,
-  "conditions": [],
+  "conditions": [
+    {
+      "setting": "other_setting_key",
+      "value": "expected_value",
+      "type": "hide|disable"
+    }
+  ],
   "disabled": true|false,
   "readonly": true|false,
   "fixed": true|false,
-  "metadata": "additional_info",
-  "validation": {
-    "pattern": "^[a-zA-Z0-9]+$",
-    "min_length": 3,
-    "max_length": 50,
-    "min": 0,
-    "max": 100
-  },
-  "options": [
-    {"value": "option1", "label": "Option 1", "paid_level": 1},
-    {"value": "option2", "label": "Option 2"}
-  ]
+  "metadata": "additional_info"
 }
 ```
 
 ### Core Properties
 
+All setting types support these base properties:
+
 | Property | Type | Description | Values |
 |----------|------|-------------|---------|
+| `key` | string | Unique identifier for the setting | Any valid identifier |
 | `type` | string | The input type and data format | See [Setting Types](#-setting-types) below |
 | `label` | string | Display name shown to users | Any descriptive text |
 | `default` | any | Default value when not configured | Must match the setting type |
-| `required` | boolean | Whether the setting must have a value | `true`, `false` |
-| `visible` | boolean | Whether the setting is shown in UI | `true`, `false` |
-| `secret` | boolean | Encrypt value before storage (for sensitive data) | `true`, `false` |
-| `debounce` | boolean | Enable debouncing for input changes | `true`, `false` |
+| `required` | boolean | Whether the setting must have a value | `true`, `false` (default: `false`) |
+| `visible` | boolean | Whether the setting is shown in UI | `true`, `false` (default: `true`) |
+| `secret` | boolean | Encrypt value before storage (for sensitive data) | `true`, `false` (default: `false`) |
+| `debounce` | boolean | Enable debouncing for input changes | `true`, `false` (default: `false`) |
 | `section` | string | Group settings into sections | Any section identifier |
-| `layout` | string | UI layout width | `default`, `narrow`, `wide`, `full` |
-| `alignment` | string | Text alignment in UI | `left`, `center`, `right` |
+| `layout` | string | UI layout width | `"default"`, `"narrow"`, `"wide"`, `"full"` |
+| `alignment` | string | Text alignment in UI | `"left"`, `"center"`, `"right"` |
 | `description` | string | Help text shown to users | Descriptive explanation |
-| `order` | number | Display order within section | Numeric ordering |
-| `post_created` | boolean | Only show after integration is created | `true`, `false` |
-| `conditions` | array | Show/hide based on other settings | See [Conditional Settings](#making-settings-conditional) |
-| `disabled` | boolean | Whether the setting is disabled | `true`, `false` |
-| `readonly` | boolean | Whether the setting is read-only | `true`, `false` |
-| `fixed` | boolean | Whether the setting value is fixed | `true`, `false` |
+| `order` | number | Display order within section | Numeric ordering (default: 100) |
+| `conditions` | array | Show/hide based on other settings | See [Conditional Settings](#conditional-settings) |
+| `disabled` | boolean | Whether the setting is disabled | `true`, `false` (default: `false`) |
+| `readonly` | boolean | Whether the setting is read-only | `true`, `false` (default: `false`) |
+| `fixed` | boolean | Whether the setting value is fixed | `true`, `false` (default: `false`) |
 | `metadata` | string | Additional metadata for the setting | Any additional information |
 
-## Setting Types
+## 🎨 Setting Types
 
 ### Text Input Types
 
 #### `string` - Single Line Text
 
-The `string` type creates a single-line text input field for short text values like names, URLs, API keys, or identifiers. It's the most basic input type and supports validation patterns, placeholders, and can be marked as secret for sensitive data like tokens or passwords that need to be encrypted in storage.
+Basic single-line text input for short values like names, URLs, or identifiers.
 
 ```json
 {
@@ -85,18 +99,30 @@ The `string` type creates a single-line text input field for short text values l
   "label": "Website URL",
   "default": "https://example.com",
   "required": true,
-  "description": "The website to display (include https://)",
-  "validation": {
-    "pattern": "^https?://.*",
-    "min_length": 10,
-    "max_length": 500
-  }
+  "description": "The website to display (include https://)"
+}
+```
+
+**Available Properties:**
+- `query_params` - Array of HTTP query parameters to append (for webapp type only)
+
+**Query Parameters Example:**
+```json
+{
+  "key": "api_endpoint",
+  "type": "string",
+  "label": "API Endpoint",
+  "default": "https://api.example.com/data",
+  "query_params": [
+    {"key": "format", "value": "json"},
+    {"key": "version", "value": "v2"}
+  ]
 }
 ```
 
 #### `text` - Multi-Line Text
 
-The `text` type provides a multi-line textarea for longer content like descriptions, custom CSS, JSON configurations, or code snippets. It supports syntax highlighting for various languages, configurable row/column sizing, and validation rules for content length and format.
+Multi-line textarea for longer content like descriptions, custom CSS, or JSON configurations.
 
 ```json
 {
@@ -106,37 +132,13 @@ The `text` type provides a multi-line textarea for longer content like descripti
   "default": "/* Custom styles */\n.header { color: blue; }",
   "description": "Additional CSS to customize the display",
   "rows": 10,
-  "placeholder": "Enter your custom CSS here...",
-  "syntax_highlighting": "css",
-  "validation": {
-    "max_length": 10000
-  }
+  "cols": 50
 }
 ```
 
 **Extra Properties:**
-- `rows`: Number of visible text rows (number)
-- `placeholder`: Placeholder text when empty (string)
-- `syntax_highlighting`: Code syntax highlighting (`"css"`, `"javascript"`, `"json"`, `"html"`, `"sql"`)
-- `resize`: Allow textarea resizing (`"vertical"`, `"horizontal"`, `"both"`, `"none"`)
-- `wrap`: Text wrapping behavior (`"soft"`, `"hard"`, `"off"`)
-
-**Code Editor Example:**
-```json
-{
-  "key": "custom_script",
-  "type": "text",
-  "label": "Custom JavaScript",
-  "rows": 15,
-  "syntax_highlighting": "javascript",
-  "placeholder": "// Enter your custom JavaScript code here\nconsole.log('Hello World');",
-  "resize": "vertical",
-  "validation": {
-    "max_length": 50000
-  },
-  "description": "Custom JavaScript code for advanced functionality"
-}
-```
+- `rows`: Number of visible text rows (number, default: 2)
+- `cols`: Number of columns/width (number, default: 20)
 
 **JSON Configuration Example:**
 ```json
@@ -145,19 +147,15 @@ The `text` type provides a multi-line textarea for longer content like descripti
   "type": "text",
   "label": "API Configuration",
   "rows": 8,
-  "syntax_highlighting": "json",
-  "placeholder": "{\n  \"endpoint\": \"https://api.example.com\",\n  \"timeout\": 5000\n}",
-  "validation": {
-    "pattern": "^\\s*\\{[\\s\\S]*\\}\\s*$",
-    "max_length": 5000
-  },
+  "cols": 50,
+  "default": "{\n  \"endpoint\": \"https://api.example.com\",\n  \"timeout\": 5000\n}",
   "description": "JSON configuration for API settings"
 }
 ```
 
 #### `password` - Secure Input
 
-The `password` type creates a masked text input field specifically for sensitive information like passwords, API keys, or tokens. The input is automatically masked in the UI and the value is encrypted before storage in the database, providing an additional layer of security for confidential data.
+Masked text input for sensitive information. Values are automatically encrypted when `secret: true`.
 
 ```json
 {
@@ -166,11 +164,7 @@ The `password` type creates a masked text input field specifically for sensitive
   "label": "API Key",
   "required": true,
   "secret": true,
-  "description": "Your service API key (will be encrypted)",
-  "validation": {
-    "min_length": 20,
-    "pattern": "^[a-zA-Z0-9_-]+$"
-  }
+  "description": "Your service API key (will be encrypted)"
 }
 ```
 
@@ -178,7 +172,7 @@ The `password` type creates a masked text input field specifically for sensitive
 
 #### `boolean` - Toggle Switch
 
-The `boolean` type creates a toggle switch or checkbox for true/false values. It's perfect for enabling/disabling features, setting flags, or any binary choice. The UI typically renders as an elegant toggle switch that clearly shows the current state.
+Checkbox for true/false values.
 
 ```json
 {
@@ -194,7 +188,7 @@ The `boolean` type creates a toggle switch or checkbox for true/false values. It
 
 #### `integer` - Whole Numbers
 
-The `integer` type creates a numeric input field that only accepts whole numbers (no decimals). It's ideal for counts, intervals, timeouts, or any setting that requires a whole number value. Supports minimum/maximum validation and step increments.
+Numeric input that only accepts whole numbers (no decimals).
 
 ```json
 {
@@ -209,9 +203,14 @@ The `integer` type creates a numeric input field that only accepts whole numbers
 }
 ```
 
+**Extra Properties:**
+- `min`: Minimum value (number)
+- `max`: Maximum value (number)
+- `step`: Step increment (number)
+
 #### `decimal` - Decimal Numbers
 
-The `decimal` type creates a numeric input field that accepts decimal/floating-point numbers. Perfect for percentages, ratios, measurements, or any value requiring precision. You can control the number of decimal places displayed and set validation ranges.
+Numeric input that accepts decimal/floating-point numbers.
 
 ```json
 {
@@ -228,30 +227,14 @@ The `decimal` type creates a numeric input field that accepts decimal/floating-p
 ```
 
 **Extra Properties:**
+- `min`: Minimum value (number)
+- `max`: Maximum value (number)
+- `step`: Step increment (number)
 - `decimals`: Number of decimal places to display (number)
-
-#### `number` - Generic Number Input
-
-The `number` type provides a flexible numeric input that accepts both integers and decimals. It's a general-purpose numeric field when you don't need the specific constraints of `integer` or `decimal` types. For most use cases, prefer the more specific `integer`, `decimal`, or `range` types.
-
-```json
-{
-  "key": "threshold_value",
-  "type": "number",
-  "label": "Threshold Value",
-  "default": 42.5,
-  "min": 0,
-  "max": 100,
-  "step": 0.5,
-  "description": "Numeric threshold for processing"
-}
-```
-
-> ⚠️ **Note**: The `number` type is a generic numeric input. For specific use cases, prefer `integer`, `decimal`, or `range` types.
 
 #### `range` - Slider Control
 
-The `range` type creates an interactive slider for selecting numeric values within a defined range. It provides an intuitive visual interface for settings like opacity, volume, speed, or any value where users benefit from seeing the relative position within min/max bounds. Can optionally show the current value and include a text input field.
+Interactive slider for selecting numeric values within a defined range.
 
 ```json
 {
@@ -262,42 +245,18 @@ The `range` type creates an interactive slider for selecting numeric values with
   "min": 0,
   "max": 100,
   "step": 5,
-  "unit": "%",
   "show_input_field": true,
-  "show_value": true,
   "description": "Background transparency level"
 }
 ```
 
 **Extra Properties:**
-- `min`: Minimum value (number)
-- `max`: Maximum value (number) 
+- `min`: Minimum value (number, required)
+- `max`: Maximum value (number, required)
 - `step`: Step increment (number)
-- `unit`: Display unit suffix (string)
-- `show_input_field`: Show numeric input alongside slider (`true`/`false`)
-- `show_value`: Display current value on slider (`true`/`false`)
-- `marks`: Show tick marks at specific values (array of numbers)
-- `precision`: Decimal places for display (number)
+- `show_input_field`: Show numeric input alongside slider (boolean, default: `false`)
 
 **Advanced Range Example:**
-```json
-{
-  "key": "zoom_level",
-  "type": "range",
-  "label": "Zoom Level",
-  "default": 1.0,
-  "min": 0.25,
-  "max": 4.0,
-  "step": 0.25,
-  "precision": 2,
-  "unit": "x",
-  "show_input_field": true,
-  "marks": [0.5, 1.0, 2.0, 3.0],
-  "description": "Display zoom factor (0.25x to 4x)"
-}
-```
-
-**Percentage Range Example:**
 ```json
 {
   "key": "volume_level",
@@ -307,9 +266,7 @@ The `range` type creates an interactive slider for selecting numeric values with
   "min": 0,
   "max": 100,
   "step": 1,
-  "unit": "%",
-  "show_value": true,
-  "marks": [0, 25, 50, 75, 100],
+  "show_input_field": true,
   "description": "Audio volume percentage"
 }
 ```
@@ -318,7 +275,7 @@ The `range` type creates an interactive slider for selecting numeric values with
 
 #### `select` - Dropdown Menu
 
-The `select` type creates a dropdown menu with predefined options. Perfect for settings where users need to choose from a limited set of values like themes, modes, or categories. Each option has a value (stored) and label (displayed), making it easy to provide user-friendly names for technical values.
+Dropdown menu with predefined options.
 
 ```json
 {
@@ -329,16 +286,18 @@ The `select` type creates a dropdown menu with predefined options. Perfect for s
   "options": [
     {"value": "modern", "label": "Modern"},
     {"value": "classic", "label": "Classic"},
-    {"value": "minimal", "label": "Minimal"},
-    {"value": "custom", "label": "Custom Theme"}
+    {"value": "minimal", "label": "Minimal"}
   ],
   "description": "Choose the visual theme"
 }
 ```
 
+**Extra Properties:**
+- `options`: Array of option objects with `value` and `label` (required)
+
 #### `advanced_select` - Dynamic Select with API Support
 
-The `advanced_select` type creates a dropdown that can load options dynamically from an API endpoint or use static options with enhanced features. It supports searching, filtering, and custom object structures for complex data. Ideal for selecting from large datasets like user lists, categories, or external resources that change frequently.
+Dropdown that can load options dynamically from an API endpoint or use static options. Supports searching and filtering.
 
 ```json
 {
@@ -367,28 +326,46 @@ The `advanced_select` type creates a dropdown that can load options dynamically 
 ```
 
 **Extra Properties:**
-- `placeholder`: Placeholder text when no option is selected
-- `no_option_text`: Text shown when no options are available
-- `option_object`: Configuration for options and API fetching
+- `placeholder`: Placeholder text when no option is selected (string)
+- `no_option_text`: Text shown when no options are available (string)
+- `option_object`: Configuration object for options and API fetching (required)
 
 **Option Object Properties:**
-- `value_property`: Property name for option values (default: "value")
-- `label_property`: Property name for option labels (default: "label")  
-- `options`: Static array of options
-- `url`: API endpoint for dynamic options (optional)
-- `search_param`: Query parameter name for search (optional)
-- `response_data`: JSONPath to extract options from API response (optional)
-- `should_fetch_on_load`: Fetch options when component loads
-- `should_throttle_request`: Throttle API requests during typing
-- `should_use_local_filter`: Filter options locally vs server-side
+- `value_property`: Property name for option values (string, default: `"value"`)
+- `label_property`: Property name for option labels (string, default: `"label"`)
+- `options`: Static array of options (array)
+- `url`: API endpoint for dynamic options (string, optional)
+- `search_param`: Query parameter name for search (string, optional)
+- `response_data`: JSONPath to extract options from API response (string, optional)
+- `should_fetch_on_load`: Fetch options when component loads (boolean, default: `false`)
+- `should_throttle_request`: Throttle API requests during typing (boolean, default: `false`)
+- `should_use_local_filter`: Filter options locally vs server-side (boolean, default: `true`)
 
-> ⚠️ **Note**: Advanced features like grouping, icons, and multi-select are not yet implemented. For simple dropdowns, use the standard `select` type.
+**API Integration Example:**
+```json
+{
+  "key": "user_selection",
+  "type": "advanced_select",
+  "label": "Select User",
+  "placeholder": "Search users...",
+  "option_object": {
+    "value_property": "id",
+    "label_property": "name",
+    "url": "https://api.example.com/users",
+    "search_param": "q",
+    "response_data": "data.users",
+    "should_fetch_on_load": true,
+    "should_throttle_request": true,
+    "should_use_local_filter": false
+  }
+}
+```
 
 ### Visual Types
 
 #### `color` - Color Picker
 
-The `color` type provides an interactive color picker interface for selecting colors in various formats. Users can choose colors from a palette, use a color wheel, or enter hex values directly. Supports transparency/alpha channels and can be configured to hide certain UI elements based on your needs.
+Interactive color picker interface for selecting colors in hex format.
 
 ```json
 {
@@ -405,8 +382,8 @@ The `color` type provides an interactive color picker interface for selecting co
 
 **Extra Properties:**
 - `placement`: Color picker popup position (`"auto"`, `"top"`, `"left"`, `"right"`, `"bottom"`)
-- `hide_color_palette`: Hide the predefined color palette (`true`/`false`)
-- `hide_alpha`: Hide alpha/transparency controls (`true`/`false`)
+- `hide_color_palette`: Hide the predefined color palette (boolean, default: `false`)
+- `hide_alpha`: Hide alpha/transparency controls (boolean, default: `false`)
 
 **Examples:**
 ```json
@@ -432,29 +409,9 @@ The `color` type provides an interactive color picker interface for selecting co
 }
 ```
 
-> ⚠️ **Note**: Features like custom color palettes, format specification, and palette-only mode are not yet implemented.
-
-**Advanced Color Palette:**
-```json
-{
-  "key": "status_colors",
-  "type": "color",
-  "label": "Status Colors",
-  "palette": [
-    {"color": "#4CAF50", "label": "Success"},
-    {"color": "#FF9800", "label": "Warning"}, 
-    {"color": "#F44336", "label": "Error"},
-    {"color": "#2196F3", "label": "Info"},
-    {"color": "#9E9E9E", "label": "Neutral"}
-  ],
-  "show_palette_only": true,
-  "description": "Select color for status indicators"
-}
-```
-
 #### `media_library` - File Selection
 
-The `media_library` type creates a file browser that allows users to select media files from their Q-Play media library. It can be filtered by file type (images, videos, audio, documents) and origin (uploaded files vs external URLs). Returns a complete media object with URL, filename, thumbnail, and metadata.
+File browser that allows users to select media files from their Q-Play media library.
 
 ```json
 {
@@ -462,32 +419,24 @@ The `media_library` type creates a file browser that allows users to select medi
   "type": "media_library",
   "label": "Background Image",
   "description": "Choose an image from your media library",
-  "required": false,
-  "visible": true,
-  "order": 10,
-  "origin": "local",
-  "mime_group": "image"
+  "mime_group": "image",
+  "origin": "https://your-qplay-instance.com"
 }
 ```
 
 **Extra Properties:**
-- `origin`: Source of media files (`"local"` or `"external"`)
-- `mime_group`: File type filter (`"image"`, `"video"`, `"audio"`, `"document"`)
+- `mime_group`: File type filter (string: `"image"`, `"video"`, `"audio"`, `"document"`, or empty for all)
+- `origin`: Base URL for media files (string, typically your Q-Play instance URL)
 
 **Media Object Structure:**
-When a user selects a media file, it provides an object with these properties:
+
+When a user selects a media file, the setting value becomes an object with these properties:
 
 ```javascript
 {
   "url": "https://media.qplay.com/files/12345/image.jpg",
   "file_name": "image.jpg", 
-  "thumbnail_url": "https://media.qplay.com/thumbnails/12345/image_thumb.jpg",
-  "type": "image/jpeg",
-  "label": "User-defined label",
-  "size": 1024768,
-  "width": 1920,
-  "height": 1080,
-  "created_at": "2024-01-15T10:30:00Z"
+  "thumbnail_url": "https://media.qplay.com/thumbnails/12345/image_thumb.jpg"
 }
 ```
 
@@ -498,11 +447,10 @@ When a user selects a media file, it provides an object with these properties:
 
 <!-- ✅ Correct: Access specific properties -->
 <img src="{{data.settings.template.background_image.url}}" 
-     alt="{{data.settings.template.background_image.label}}">
+     alt="{{data.settings.template.background_image.file_name}}">
 
 <!-- Access other properties -->
 <p>File: {{data.settings.template.background_image.file_name}}</p>
-<p>Type: {{data.settings.template.background_image.type}}</p>
 
 <!-- Debug: View full object -->
 <pre>{{data.settings.template.background_image | json}}</pre>
@@ -513,16 +461,15 @@ When a user selects a media file, it provides an object with these properties:
 <!-- Image display with fallback -->
 {% if data.settings.template.heroImage %}
   <img src="{{data.settings.template.heroImage.url}}" 
-       alt="{{data.settings.template.heroImage.label | default: data.settings.template.heroImage.file_name}}">
+       alt="{{data.settings.template.heroImage.file_name}}">
 {% else %}
   <div class="no-image-placeholder">No image selected</div>
 {% endif %}
 
 <!-- Video display -->
-{% if data.settings.template.videoFile and data.settings.template.videoFile.type contains 'video' %}
+{% if data.settings.template.videoFile %}
   <video controls poster="{{data.settings.template.videoFile.thumbnail_url}}">
-    <source src="{{data.settings.template.videoFile.url}}" 
-            type="{{data.settings.template.videoFile.type}}">
+    <source src="{{data.settings.template.videoFile.url}}">
   </video>
 {% endif %}
 
@@ -530,41 +477,37 @@ When a user selects a media file, it provides an object with these properties:
 {% if data.settings.template.documentFile %}
   <a href="{{data.settings.template.documentFile.url}}" 
      download="{{data.settings.template.documentFile.file_name}}">
-    📄 Download {{data.settings.template.documentFile.label}}
+    📄 Download {{data.settings.template.documentFile.file_name}}
   </a>
 {% endif %}
 ```
-
-> 📖 **Detailed Guide:** See [Media Library Handling](./Media-Library-Handling.md) for comprehensive examples and troubleshooting.
 
 ### Special Types
 
 #### `redirect_button` - External Configuration
 
-The `redirect_button` type creates a button that redirects users to an external URL for configuration (like OAuth flows or API key generation). After completing the external process, users are redirected back with a value that gets stored as the setting value. Perfect for integrations requiring external authentication or setup.
+Button that redirects users to an external URL for configuration (like OAuth flows or API key generation).
 
 ```json
 {
   "key": "oauth_setup",
   "type": "redirect_button",
   "label": "Connect Social Media Account",
-  "button_url": "https://api.social.com/oauth/authorize?client_id={{app.client_id}}&redirect_uri={{app.callback_url}}",
+  "button_url": "https://api.social.com/oauth/authorize?client_id=YOUR_CLIENT_ID",
   "button_text": "Connect Account",
   "button_variant": "primary",
   "button_size": "normal",
   "query_param_key": "access_token",
-  "post_created": true,
   "description": "Authorize access to your social media account"
 }
 ```
 
 **Extra Properties:**
-- `button_url`: The URL to redirect to when button is clicked (string)
-- `button_text`: Text displayed on the button (string)
-- `button_variant`: Button style (`"primary"`, `"secondary"`)
-- `button_size`: Button size (`"small"`, `"normal"`, `"large"`)
+- `button_url`: The URL to redirect to when button is clicked (string, required)
+- `button_text`: Text displayed on the button (string, default: `"Go to URL"`)
+- `button_variant`: Button style (`"primary"` or `"secondary"`, default: `"primary"`)
+- `button_size`: Button size (`"normal"` or `"small"`, default: `"normal"`)
 - `query_param_key`: Query parameter name for return value (string)
-- `post_created`: Only show after integration is created (`true`/`false`)
 
 **OAuth Integration Example:**
 ```json
@@ -576,30 +519,14 @@ The `redirect_button` type creates a button that redirects users to an external 
   "button_text": "Connect Google Account",
   "button_variant": "primary",
   "query_param_key": "code",
-  "post_created": true,
   "description": "Connect your Google account for authentication"
 }
 ```
 
-**API Key Setup Example:**
-```json
-{
-  "key": "api_setup",
-  "type": "redirect_button", 
-  "label": "API Key Setup",
-  "button_url": "https://developer.example.com/keys/new?callback=https://app.q-play.io/integration/manage?state=${integration_id}",
-  "button_text": "Generate API Key",
-  "button_variant": "secondary",
-  "button_size": "normal",
-  "query_param_key": "api_key",
-  "description": "Generate and configure your API key"
-}
-```
-
 **Return URL Pattern:**
+
 The redirect URL should return to: `app.q-play.io/integration/manage?state=<integration_id>&<query_param_key>=<value>`
 
-- Use `${integration_id}` in the button_url to get the actual integration ID
 - The `query_param_key` specifies which parameter contains the return value
 - The return value will be stored as the setting's value
 
@@ -609,17 +536,26 @@ The redirect URL should return to: `app.q-play.io/integration/manage?state=<inte
 
 You can make settings conditional based on the values of other settings. This allows for dynamic control of visibility and interactivity in your application's interface.
 
-#### How to Add Conditions to a Setting
+#### Condition Structure
 
-To add conditions to a setting:
-1. Add a `conditions` field to the setting
-2. The `conditions` field expects an object, where each property corresponds to the key of another setting
-3. Each property in the `conditions` object contains the following fields:
-   - **`type`**: Defines the type of condition (`"hide"` or `"disable"`)
-   - **`value`**: Specifies the value the referenced setting must have for the condition to be met
+```json
+{
+  "conditions": [
+    {
+      "setting": "other_setting_key",
+      "value": "expected_value",
+      "type": "hide|disable"
+    }
+  ]
+}
+```
 
-#### Behavior of Conditional Settings
+**Condition Properties:**
+- `setting`: The key of another setting to check (string)
+- `value`: The value the referenced setting must have (any type)
+- `type`: The action to take (`"hide"` or `"disable"`)
 
+**Condition Types:**
 - **`hide`**: The setting will not be visible unless the condition is satisfied (required will be ignored if hidden)
 - **`disable`**: The setting will be visible but inactive until the condition is satisfied
 
@@ -640,33 +576,38 @@ To add conditions to a setting:
     "default": 5,
     "min": 1,
     "max": 10,
-    "conditions": {
-      "enable_forecast": {
-        "type": "hide",
-        "value": true
+    "conditions": [
+      {
+        "setting": "enable_forecast",
+        "value": true,
+        "type": "hide"
       }
-    }
+    ]
   }
 ]
 ```
 
 #### Multiple Conditions Example
 
+Multiple conditions in the array act as AND logic - all must be satisfied.
+
 ```json
 {
   "key": "advanced_config",
   "type": "text",
   "label": "Advanced Configuration",
-  "conditions": {
-    "user_level": {
-      "type": "hide",
-      "value": "advanced"
+  "conditions": [
+    {
+      "setting": "user_level",
+      "value": "advanced",
+      "type": "hide"
     },
-    "enable_advanced": {
-      "type": "hide", 
-      "value": true
+    {
+      "setting": "enable_advanced",
+      "value": true,
+      "type": "hide"
     }
-  },
+  ],
   "description": "Only visible when user level is 'advanced' AND advanced features are enabled"
 }
 ```
@@ -685,24 +626,26 @@ To add conditions to a setting:
     "key": "api_key",
     "type": "password",
     "label": "API Key",
-    "conditions": {
-      "api_enabled": {
-        "type": "hide",
-        "value": true
+    "conditions": [
+      {
+        "setting": "api_enabled",
+        "value": true,
+        "type": "hide"
       }
-    }
+    ]
   },
   {
     "key": "api_timeout",
     "type": "integer",
     "label": "API Timeout (seconds)",
     "default": 30,
-    "conditions": {
-      "api_enabled": {
-        "type": "disable",
-        "value": false
+    "conditions": [
+      {
+        "setting": "api_enabled",
+        "value": false,
+        "type": "disable"
       }
-    }
+    ]
   }
 ]
 ```
@@ -711,84 +654,34 @@ In this example:
 - `api_key` is **hidden** until API is enabled
 - `api_timeout` is **disabled** (grayed out) when API is disabled, but still visible
 
-### Validation Properties
-
-Settings can include validation rules to ensure data quality:
-
-```json
-{
-  "key": "email_address",
-  "type": "string",
-  "label": "Email Address",
-  "required": true,
-  "validation": {
-    "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
-    "min_length": 5,
-    "max_length": 100
-  },
-  "description": "Valid email address required"
-}
-```
-
-#### Validation Options
-
-| Property | Type | Description | Applies To |
-|----------|------|-------------|------------|
-| `pattern` | string | Regular expression pattern | `string`, `text`, `password` |
-| `min_length` | number | Minimum character length | `string`, `text`, `password` |
-| `max_length` | number | Maximum character length | `string`, `text`, `password` |
-| `min` | number | Minimum numeric value | `integer`, `decimal`, `range` |
-| `max` | number | Maximum numeric value | `integer`, `decimal`, `range` |
-| `step` | number | Valid step increment | `integer`, `decimal`, `range` |
-
-#### Validation Examples
-
-```json
-{
-  "key": "port_number",
-  "type": "integer",
-  "label": "Port Number",
-  "validation": {
-    "min": 1,
-    "max": 65535
-  }
-},
-{
-  "key": "website_url",
-  "type": "string", 
-  "label": "Website URL",
-  "validation": {
-    "pattern": "^https?://[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}(/.*)?$",
-    "max_length": 500
-  }
-}
-```
-
 ### Setting Sections
 
-Group related settings:
+Group related settings using the `section` property. All settings with the same section value will be grouped together.
 
 ```json
 [
   {
     "key": "api_key",
-    "section": "authentication",
-    "section_label": "🔐 Authentication",
-    "section_description": "Configure API access credentials",
-    "section_order": 1
+    "type": "password",
+    "label": "API Key",
+    "section": "authentication"
   },
   {
     "key": "api_endpoint",
+    "type": "string",
+    "label": "API Endpoint",
     "section": "authentication"
   },
   {
     "key": "theme_color",
-    "section": "appearance", 
-    "section_label": "🎨 Appearance",
-    "section_order": 2
+    "type": "color",
+    "label": "Theme Color",
+    "section": "appearance"
   },
   {
     "key": "font_size",
+    "type": "integer",
+    "label": "Font Size",
     "section": "appearance"
   }
 ]
@@ -796,23 +689,28 @@ Group related settings:
 
 ### Layout Control
 
+Control the width and alignment of settings in the UI:
+
 ```json
 {
   "key": "title",
-  "layout": "full",        // Full width
+  "type": "string",
+  "label": "Title",
+  "layout": "full",
   "alignment": "center"
-},
-{
-  "key": "subtitle", 
-  "layout": "half",        // Half width
-  "alignment": "left"
-},
-{
-  "key": "description",
-  "layout": "third",       // One third width
-  "alignment": "right"
 }
 ```
+
+**Layout Options:**
+- `"default"` - Standard width
+- `"narrow"` - Narrow width
+- `"wide"` - Wide width
+- `"full"` - Full width
+
+**Alignment Options:**
+- `"left"` - Left aligned (default)
+- `"center"` - Center aligned
+- `"right"` - Right aligned
 
 ## 📊 Setting Examples by Use Case
 
@@ -826,14 +724,16 @@ Group related settings:
     "type": "color",
     "label": "Brand Color",
     "default": "#2196F3",
-    "section": "branding"
+    "section": "branding",
+    "order": 1
   },
   {
     "key": "company_name",
     "type": "string",
     "label": "Company Name",
     "default": "",
-    "section": "branding"
+    "section": "branding",
+    "order": 2
   },
   {
     "key": "timezone",
@@ -846,7 +746,8 @@ Group related settings:
       {"value": "Europe/London", "label": "London"},
       {"value": "Europe/Copenhagen", "label": "Copenhagen"}
     ],
-    "section": "localization"
+    "section": "localization",
+    "order": 1
   }
 ]
 ```
@@ -864,14 +765,16 @@ Group related settings:
       {"value": "classic", "label": "Classic List"},
       {"value": "minimal", "label": "Minimal Display"}
     ],
-    "section": "layout"
+    "section": "layout",
+    "order": 1
   },
   {
     "key": "show_forecast",
     "type": "boolean",
     "label": "Show Forecast",
     "default": true,
-    "section": "content"
+    "section": "content",
+    "order": 1
   },
   {
     "key": "forecast_days",
@@ -880,10 +783,16 @@ Group related settings:
     "default": 5,
     "min": 1,
     "max": 7,
-    "conditions": {
-      "show_forecast": {"operator": "equals", "value": true}
-    },
-    "section": "content"
+    "show_input_field": true,
+    "conditions": [
+      {
+        "setting": "show_forecast",
+        "value": true,
+        "type": "hide"
+      }
+    ],
+    "section": "content",
+    "order": 2
   },
   {
     "key": "temperature_unit",
@@ -892,10 +801,10 @@ Group related settings:
     "default": "celsius",
     "options": [
       {"value": "celsius", "label": "Celsius (°C)"},
-      {"value": "fahrenheit", "label": "Fahrenheit (°F)"},
-      {"value": "both", "label": "Both Units"}
+      {"value": "fahrenheit", "label": "Fahrenheit (°F)"}
     ],
-    "section": "formatting"
+    "section": "formatting",
+    "order": 1
   }
 ]
 ```
@@ -910,7 +819,8 @@ Group related settings:
     "required": true,
     "secret": true,
     "description": "Get your API key from openweathermap.org",
-    "section": "authentication"
+    "section": "authentication",
+    "order": 1
   },
   {
     "key": "location",
@@ -919,7 +829,8 @@ Group related settings:
     "default": "London,UK",
     "required": true,
     "description": "City name or coordinates (lat,lon)",
-    "section": "location"
+    "section": "location",
+    "order": 1
   },
   {
     "key": "units",
@@ -928,10 +839,10 @@ Group related settings:
     "default": "metric",
     "options": [
       {"value": "metric", "label": "Metric (Celsius)"},
-      {"value": "imperial", "label": "Imperial (Fahrenheit)"},
-      {"value": "kelvin", "label": "Kelvin"}
+      {"value": "imperial", "label": "Imperial (Fahrenheit)"}
     ],
-    "section": "configuration"
+    "section": "configuration",
+    "order": 1
   },
   {
     "key": "refresh_interval",
@@ -941,7 +852,8 @@ Group related settings:
     "min": 5,
     "max": 1440,
     "description": "How often to fetch new weather data",
-    "section": "performance"
+    "section": "performance",
+    "order": 1
   }
 ]
 ```
@@ -955,10 +867,9 @@ Group related settings:
     "type": "string",
     "label": "Store URL",
     "required": true,
-    "validation": {
-      "pattern": "^https://.*\\.shopify\\.com/?$"
-    },
-    "section": "store_connection"
+    "description": "Your Shopify store URL",
+    "section": "store_connection",
+    "order": 1
   },
   {
     "key": "access_token",
@@ -966,22 +877,8 @@ Group related settings:
     "label": "Store Access Token",
     "required": true,
     "secret": true,
-    "section": "store_connection"
-  },
-  {
-    "key": "metrics_to_show",
-    "type": "advanced_select",
-    "label": "Metrics to Display",
-    "multiple": true,
-    "default": ["sales", "orders", "visitors"],
-    "options": [
-      {"value": "sales", "label": "💰 Total Sales"},
-      {"value": "orders", "label": "📦 Order Count"},
-      {"value": "visitors", "label": "👥 Visitors"},
-      {"value": "conversion", "label": "📈 Conversion Rate"},
-      {"value": "inventory", "label": "📊 Inventory Levels"}
-    ],
-    "section": "display_options"
+    "section": "store_connection",
+    "order": 2
   },
   {
     "key": "time_period",
@@ -994,14 +891,16 @@ Group related settings:
       {"value": "month", "label": "This Month"},
       {"value": "quarter", "label": "This Quarter"}
     ],
-    "section": "data_filtering"
+    "section": "data_filtering",
+    "order": 1
   },
   {
     "key": "auto_refresh",
     "type": "boolean",
     "label": "Auto Refresh",
     "default": true,
-    "section": "performance"
+    "section": "performance",
+    "order": 1
   },
   {
     "key": "refresh_rate",
@@ -1010,10 +909,16 @@ Group related settings:
     "default": 5,
     "min": 1,
     "max": 60,
-    "conditions": {
-      "auto_refresh": {"operator": "equals", "value": true}
-    },
-    "section": "performance"
+    "show_input_field": true,
+    "conditions": [
+      {
+        "setting": "auto_refresh",
+        "value": true,
+        "type": "hide"
+      }
+    ],
+    "section": "performance",
+    "order": 2
   }
 ]
 ```
@@ -1022,116 +927,29 @@ Group related settings:
 
 ### Sensitive Data Handling
 
+Always use `secret: true` with `password` type for sensitive data:
+
 ```json
 {
   "key": "database_password",
   "type": "password",
-  "secret": true,           // Never logged or displayed
+  "label": "Database Password",
+  "secret": true,
   "required": true,
-  "validation": {
-    "min_length": 12,
-    "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]+"
-  },
-  "description": "Strong password with mixed case, numbers, and symbols"
+  "description": "Database password (will be encrypted)"
 }
 ```
 
-### Input Validation
+### API Keys and Tokens
 
 ```json
 {
-  "key": "webhook_url",
-  "type": "string",
-  "validation": {
-    "pattern": "^https://[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}(/.*)?$",
-    "max_length": 500
-  },
-  "description": "Must be a valid HTTPS URL"
-}
-```
-
-### Rate Limiting Settings
-
-```json
-{
-  "key": "api_rate_limit",
-  "type": "integer",
-  "label": "API Rate Limit (requests/minute)",
-  "default": 60,
-  "min": 1,
-  "max": 1000,
-  "description": "Limit API requests to prevent throttling"
-}
-```
-
-## 🌍 Internationalization
-
-### Multi-Language Settings
-
-```json
-{
-  "key": "welcome_message",
-  "type": "text",
-  "label": "{{welcome_message_label | translate}}",
-  "description": "{{welcome_message_desc | translate}}",
-  "default": "{{welcome_default | translate}}",
-  "translations": {
-    "en": {
-      "welcome_message_label": "Welcome Message",
-      "welcome_message_desc": "Message shown to users",
-      "welcome_default": "Welcome to our service!"
-    },
-    "da": {
-      "welcome_message_label": "Velkomstbesked",
-      "welcome_message_desc": "Besked vist til brugere", 
-      "welcome_default": "Velkommen til vores service!"
-    }
-  }
-}
-```
-
-### Locale-Specific Settings
-
-```json
-{
-  "key": "date_format",
-  "type": "select",
-  "label": "Date Format",
-  "default": "auto",
-  "options": [
-    {"value": "auto", "label": "Auto (based on locale)"},
-    {"value": "US", "label": "MM/DD/YYYY"},
-    {"value": "EU", "label": "DD/MM/YYYY"},
-    {"value": "ISO", "label": "YYYY-MM-DD"}
-  ]
-}
-```
-
-## 🧪 Testing Settings
-
-### Development Settings
-
-```json
-{
-  "key": "debug_mode",
-  "type": "boolean",
-  "label": "Debug Mode",
-  "default": false,
-  "visible": "{{environment == 'development'}}",
-  "description": "Show debug information (development only)"
-}
-```
-
-### Mock Data Settings
-
-```json
-{
-  "key": "use_mock_data",
-  "type": "boolean",
-  "label": "Use Mock Data",
-  "default": false,
-  "visible": "{{environment != 'production'}}",
-  "description": "Use sample data instead of real API calls"
+  "key": "api_token",
+  "type": "password",
+  "label": "API Token",
+  "secret": true,
+  "required": true,
+  "description": "Your API authentication token"
 }
 ```
 
@@ -1139,10 +957,10 @@ Group related settings:
 
 ### Accessing Settings Values
 
-```html
+```liquid
 <!-- App global settings -->
 <div style="color: {{ data.settings.brand_color }};">
-  <h1>{{ data.settings.company_name || "Default Company" }}</h1>
+  <h1>{{ data.settings.company_name }}</h1>
 </div>
 
 <!-- App template settings -->
@@ -1160,7 +978,7 @@ Group related settings:
 
 ### Conditional Rendering
 
-```html
+```liquid
 <!-- Show/hide based on settings -->
 {% case data.settings.template.layout_style %}
   {% when 'modern' %}
@@ -1212,51 +1030,64 @@ Group related settings:
    - Make the app functional with minimal configuration
    - Use industry standards when available
 
-4. **Validation & Feedback**
-   - Validate inputs on the client and server side
-   - Provide immediate feedback for invalid inputs
-   - Use appropriate input types for better UX
+4. **Type-Appropriate Inputs**
+   - Use `boolean` for yes/no choices
+   - Use `select` for limited predetermined options
+   - Use `range` for numeric values where visual feedback helps
+   - Use `integer`/`decimal` for precise numeric input
 
 ### Common Patterns
 
 #### Feature Toggles
 ```json
-{
-  "key": "enable_feature_x",
-  "type": "boolean",
-  "label": "Enable Advanced Feature",
-  "default": false
-},
-{
-  "key": "feature_x_config",
-  "type": "text",
-  "label": "Feature Configuration",
-  "conditions": {
-    "enable_feature_x": {"operator": "equals", "value": true}
+[
+  {
+    "key": "enable_feature_x",
+    "type": "boolean",
+    "label": "Enable Advanced Feature",
+    "default": false
+  },
+  {
+    "key": "feature_x_config",
+    "type": "text",
+    "label": "Feature Configuration",
+    "conditions": [
+      {
+        "setting": "enable_feature_x",
+        "value": true,
+        "type": "hide"
+      }
+    ]
   }
-}
+]
 ```
 
 #### Tiered Settings
 ```json
-{
-  "key": "user_level",
-  "type": "select",
-  "label": "User Level",
-  "default": "basic",
-  "options": [
-    {"value": "basic", "label": "Basic User"},
-    {"value": "advanced", "label": "Advanced User"},
-    {"value": "expert", "label": "Expert User"}
-  ]
-},
-{
-  "key": "expert_options",
-  "type": "text",
-  "conditions": {
-    "user_level": {"operator": "in", "value": ["advanced", "expert"]}
+[
+  {
+    "key": "user_level",
+    "type": "select",
+    "label": "User Level",
+    "default": "basic",
+    "options": [
+      {"value": "basic", "label": "Basic User"},
+      {"value": "advanced", "label": "Advanced User"}
+    ]
+  },
+  {
+    "key": "advanced_options",
+    "type": "text",
+    "label": "Advanced Options",
+    "conditions": [
+      {
+        "setting": "user_level",
+        "value": "advanced",
+        "type": "hide"
+      }
+    ]
   }
-}
+]
 ```
 
 ## 🔍 Troubleshooting Settings
@@ -1264,37 +1095,32 @@ Group related settings:
 ### Common Issues
 
 **Settings not appearing:**
-- Check `visible` property is set to `true`
-- Verify conditional logic using correct `type` (`hide`/`disable`) and `value`
-- Ensure proper section configuration
-- Check `post_created` property for integration settings
+- Check `visible` property is set to `true` (or omitted, as `true` is default)
+- Verify conditional logic - ensure referenced setting exists
+- Check that condition `value` matches the exact type (string vs boolean vs number)
 
 **Settings not saving:**
 - Validate JSON syntax in setting definitions
-- Check required field validation rules
-- Verify setting key uniqueness within the same level
-- Ensure `default` value matches the setting type
+- Check required field validation
+- Ensure setting `key` is unique within the same level
+- Verify `default` value matches the setting type
 
 **Conditional settings not working:**
-- Verify condition `type` is either `"hide"` or `"disable"`
-- Check value types match exactly (string vs boolean vs number)
-- Ensure parent setting key exists and is accessible
-- Test with simple conditions first, then add complexity
+- Verify condition structure uses array format: `[{setting, value, type}]`
+- Check `type` is either `"hide"` or `"disable"`
+- Ensure value types match exactly (e.g., `true` not `"true"`)
+- Verify parent setting key exists and is correct
 
 **Media library settings showing [object Object]:**
 - Use specific properties: `{{setting.url}}`, `{{setting.file_name}}`
 - Don't output the entire object: `{{setting}}`
 - Use `{{setting | json}}` for debugging
 
-**Validation not working:**
-- Check regex patterns are properly escaped
-- Verify numeric min/max values are appropriate for the data type
-- Test validation rules independently
-
-**Performance issues:**
-- Increase debounce time for frequently changing settings
-- Minimize complex conditional logic
-- Use appropriate setting types (avoid `text` for simple strings)
+**Number inputs not working:**
+- For `integer`: ensure default value is a whole number
+- For `decimal`: ensure default value is a number
+- For `range`: ensure `min` and `max` are set
+- Check that `step` value makes sense for the range
 
 ---
 
@@ -1305,7 +1131,15 @@ Group related settings:
 2. **🎨 App Templates** - [App Template Development](./App-Template-Development)
 3. **🌍 Translations** - [App Translations](./App-Translations)
 
+### Practical Examples
+1. **💡 Use Cases** - [Examples and Use Cases](./Examples-and-Use-Cases)
+2. **🌐 Website App** - [Use Case - Webpage App](./Use-Case-Webpage-App)
+3. **📊 Data Dashboard** - [Use Case - Data App](./Use-Case-Data-App)
 
 ---
 
 > 💡 **Pro Tip:** Great settings make apps configurable without being overwhelming. Start simple, then add advanced options as needed!
+
+---
+
+*Last updated: January 2025*
