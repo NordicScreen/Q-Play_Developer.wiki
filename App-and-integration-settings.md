@@ -1,17 +1,17 @@
-# ⚙️ App and Integration Settings Reference
+# App and Integration Settings Reference
 
 > Complete guide to configuring user-customizable settings in Q-Play applications
 
-## 🎯 Settings Overview
+## Settings Overview
 
 Settings in Q-Play allow end users to customize apps without requiring code changes. There are three levels of settings hierarchy:
 
 ```mermaid
 graph TD
-    A[App Settings<br/>🏪 Global Configuration] --> AT[App Template Settings<br/>🎨 Display Options]
-    IT[Integration Settings<br/>🔧 Data Source Config] --> I[Integration Instance<br/>⚡ User Values]
+    A[App Settings<br/>Global Configuration] --> AT[App Template Settings<br/>Display Options]
+    IT[Integration Settings<br/>Data Source Config] --> I[Integration Instance<br/>User Values]
     
-    AT --> Display[📺 Final Display]
+    AT --> Display[Final Display]
     I --> Display
     
     style A fill:#f3e5f5
@@ -22,11 +22,11 @@ graph TD
 
 ### Settings Hierarchy
 
-1. **🏪 App Settings** - Global settings that apply to all App Templates
-2. **🎨 App Template Settings** - Display-specific configuration options
-3. **🔧 Integration Settings** - Data source configuration (API keys, URLs, etc.)
+1. **App Settings** - Global settings that apply to all App Templates
+2. **App Template Settings** - Display-specific configuration options
+3. **Integration Settings** - Data source configuration (API keys, URLs, etc.)
 
-## 📋 Setting Structure
+## Setting Structure
 
 ### Complete Setting Object
 
@@ -66,7 +66,7 @@ All setting types support these base properties:
 | Property | Type | Description | Values |
 |----------|------|-------------|---------|
 | `key` | string | Unique identifier for the setting | Any valid identifier |
-| `type` | string | The input type and data format | See [Setting Types](#-setting-types) below |
+| `type` | string | The input type and data format | See Setting Types below |
 | `label` | string | Display name shown to users | Any descriptive text |
 | `default` | any | Default value when not configured | Must match the setting type |
 | `required` | boolean | Whether the setting must have a value | `true`, `false` (default: `false`) |
@@ -78,13 +78,13 @@ All setting types support these base properties:
 | `alignment` | string | Text alignment in UI | `"left"`, `"center"`, `"right"` |
 | `description` | string | Help text shown to users | Descriptive explanation |
 | `order` | number | Display order within section | Numeric ordering (default: 100) |
-| `conditions` | array | Show/hide based on other settings | See [Conditional Settings](#conditional-settings) |
+| `conditions` | array | Show/hide based on other settings | See Conditional Settings |
 | `disabled` | boolean | Whether the setting is disabled | `true`, `false` (default: `false`) |
 | `readonly` | boolean | Whether the setting is read-only | `true`, `false` (default: `false`) |
 | `fixed` | boolean | Whether the setting value is fixed | `true`, `false` (default: `false`) |
 | `metadata` | string | Additional metadata for the setting | Any additional information |
 
-## 🎨 Setting Types
+## Setting Types
 
 ### Text Input Types
 
@@ -442,10 +442,10 @@ When a user selects a media file, the setting value becomes an object with these
 
 **Template Usage:**
 ```liquid
-<!-- ❌ Wrong: This shows [object Object] -->
+<!-- Wrong: This shows [object Object] -->
 <span>{{data.settings.template.background_image}}</span>
 
-<!-- ✅ Correct: Access specific properties -->
+<!-- Correct: Access specific properties -->
 <img src="{{data.settings.template.background_image.url}}" 
      alt="{{data.settings.template.background_image.file_name}}">
 
@@ -477,7 +477,7 @@ When a user selects a media file, the setting value becomes an object with these
 {% if data.settings.template.documentFile %}
   <a href="{{data.settings.template.documentFile.url}}" 
      download="{{data.settings.template.documentFile.file_name}}">
-    📄 Download {{data.settings.template.documentFile.file_name}}
+    Download {{data.settings.template.documentFile.file_name}}
   </a>
 {% endif %}
 ```
@@ -530,7 +530,7 @@ The redirect URL should return to: `app.q-play.io/integration/manage?state=<inte
 - The `query_param_key` specifies which parameter contains the return value
 - The return value will be stored as the setting's value
 
-## 🔧 Advanced Setting Features
+## Advanced Setting Features
 
 ### Conditional Settings
 
@@ -651,8 +651,8 @@ Multiple conditions in the array act as AND logic - all must be satisfied.
 ```
 
 In this example:
-- `api_key` is **hidden** until API is enabled
-- `api_timeout` is **disabled** (grayed out) when API is disabled, but still visible
+- `api_key` is hidden until API is enabled
+- `api_timeout` is disabled (grayed out) when API is disabled, but still visible
 
 ### Setting Sections
 
@@ -712,7 +712,7 @@ Control the width and alignment of settings in the UI:
 - `"center"` - Center aligned
 - `"right"` - Right aligned
 
-## 📊 Setting Examples by Use Case
+## Setting Examples by Use Case
 
 ### Weather App Settings
 
@@ -923,7 +923,7 @@ Control the width and alignment of settings in the UI:
 ]
 ```
 
-## 🔒 Security Best Practices
+## Security Best Practices
 
 ### Sensitive Data Handling
 
@@ -953,7 +953,7 @@ Always use `secret: true` with `password` type for sensitive data:
 }
 ```
 
-## 📊 Settings in Templates
+## Settings in Templates
 
 ### Accessing Settings Values
 
@@ -1011,7 +1011,7 @@ Always use `secret: true` with `password` type for sensitive data:
 }
 ```
 
-## 🚀 Best Practices
+## Best Practices
 
 ### Setting Design Principles
 
@@ -1090,7 +1090,7 @@ Always use `secret: true` with `password` type for sensitive data:
 ]
 ```
 
-## 🔍 Troubleshooting Settings
+## Troubleshooting Settings
 
 ### Common Issues
 
@@ -1121,25 +1121,3 @@ Always use `secret: true` with `password` type for sensitive data:
 - For `decimal`: ensure default value is a number
 - For `range`: ensure `min` and `max` are set
 - Check that `step` value makes sense for the range
-
----
-
-## 🚀 Next Steps
-
-### Deep Dive into Settings
-1. **🔧 Integration Scripting** - [Integration Scripting](./Integration-Scripting)
-2. **🎨 App Templates** - [App Template Development](./App-Template-Development)
-3. **🌍 Translations** - [App Translations](./App-Translations)
-
-### Practical Examples
-1. **💡 Use Cases** - [Examples and Use Cases](./Examples-and-Use-Cases)
-2. **🌐 Website App** - [Use Case - Webpage App](./Use-Case-Webpage-App)
-3. **📊 Data Dashboard** - [Use Case - Data App](./Use-Case-Data-App)
-
----
-
-> 💡 **Pro Tip:** Great settings make apps configurable without being overwhelming. Start simple, then add advanced options as needed!
-
----
-
-*Last updated: January 2025*
