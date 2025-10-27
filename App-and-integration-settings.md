@@ -45,13 +45,12 @@ graph TD
   "alignment": "left|center|right",
   "description": "Helpful description for users",
   "order": 1,
-  "conditions": [
-    {
-      "setting": "other_setting_key",
+  "conditions": {
+    "other_setting_key": {
       "value": "expected_value",
       "type": "hide|disable"
     }
-  ],
+  },
   "disabled": true|false,
   "readonly": true|false,
   "fixed": true|false,
