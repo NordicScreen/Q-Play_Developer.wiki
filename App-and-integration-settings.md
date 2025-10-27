@@ -540,14 +540,14 @@ You can make settings conditional based on the values of other settings. This al
 
 ```json
 {
-  "conditions": [
-    {
-      "setting": "other_setting_key",
+  "conditions": {
+    "other_setting_key": {
       "value": "expected_value",
       "type": "hide|disable"
     }
-  ]
+  }
 }
+
 ```
 
 **Condition Properties:**
@@ -576,13 +576,12 @@ You can make settings conditional based on the values of other settings. This al
     "default": 5,
     "min": 1,
     "max": 10,
-    "conditions": [
-      {
-        "setting": "enable_forecast",
+    "conditions": {
+      "enable_forecast": {
         "value": true,
         "type": "hide"
       }
-    ]
+    }
   }
 ]
 ```
@@ -596,18 +595,16 @@ Multiple conditions in the array act as AND logic - all must be satisfied.
   "key": "advanced_config",
   "type": "text",
   "label": "Advanced Configuration",
-  "conditions": [
-    {
-      "setting": "user_level",
+  "conditions": {
+    "user_level": {
       "value": "advanced",
       "type": "hide"
     },
-    {
-      "setting": "enable_advanced",
+    "enable_advanced": {
       "value": true,
       "type": "hide"
     }
-  ],
+  },
   "description": "Only visible when user level is 'advanced' AND advanced features are enabled"
 }
 ```
@@ -626,26 +623,24 @@ Multiple conditions in the array act as AND logic - all must be satisfied.
     "key": "api_key",
     "type": "password",
     "label": "API Key",
-    "conditions": [
-      {
-        "setting": "api_enabled",
+    "conditions": {
+      "api_enabled": {
         "value": true,
         "type": "hide"
       }
-    ]
+    }
   },
   {
     "key": "api_timeout",
     "type": "integer",
     "label": "API Timeout (seconds)",
     "default": 30,
-    "conditions": [
-      {
-        "setting": "api_enabled",
+    "conditions": {
+      "api_enabled": {
         "value": false,
         "type": "disable"
       }
-    ]
+    }
   }
 ]
 ```
