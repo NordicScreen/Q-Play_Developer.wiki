@@ -26,35 +26,59 @@ graph TD
 2. **App Template Settings** - Display-specific configuration options
 3. **Integration Settings** - Data source configuration (API keys, URLs, etc.)
 
+## Settings Format
+
+Settings are defined as an **object** where each key is the setting's unique identifier:
+
+```json
+{
+  "settings": {
+    "my_setting": {
+      "type": "string",
+      "label": "My Setting",
+      "default": "hello"
+    },
+    "another_setting": {
+      "type": "boolean",
+      "label": "Another Setting",
+      "default": true
+    }
+  }
+}
+```
+
+The object key (e.g. `my_setting`) is the setting identifier used for template access, conditions, and key matching.
+
 ## Setting Structure
 
 ### Complete Setting Object
 
 ```json
 {
-  "key": "setting_identifier",
-  "type": "string|text|password|boolean|integer|decimal|range|select|advanced_select|color|media_library|redirect_button",
-  "label": "Display Name",
-  "default": "default_value",
-  "required": true|false,
-  "visible": true|false,
-  "secret": true|false,
-  "debounce": true|false,
-  "section": "section_name",
-  "layout": "default|narrow|wide|full",
-  "alignment": "left|center|right",
-  "description": "Helpful description for users",
-  "order": 1,
-  "conditions": {
-    "other_setting_key": {
-      "value": "expected_value",
-      "type": "hide|disable"
-    }
-  },
-  "disabled": true|false,
-  "readonly": true|false,
-  "fixed": true|false,
-  "metadata": "additional_info"
+  "setting_identifier": {
+    "type": "string|text|password|boolean|integer|decimal|range|select|advanced_select|color|media_library|redirect_button",
+    "label": "Display Name",
+    "default": "default_value",
+    "required": true|false,
+    "visible": true|false,
+    "secret": true|false,
+    "debounce": true|false,
+    "section": "section_name",
+    "layout": "default|narrow|wide|full",
+    "alignment": "left|center|right",
+    "description": "Helpful description for users",
+    "order": 1,
+    "conditions": {
+      "other_setting_key": {
+        "value": "expected_value",
+        "type": "hide|disable"
+      }
+    },
+    "disabled": true|false,
+    "readonly": true|false,
+    "fixed": true|false,
+    "metadata": "additional_info"
+  }
 }
 ```
 
@@ -64,7 +88,6 @@ All setting types support these base properties:
 
 | Property | Type | Description | Values |
 |----------|------|-------------|---------|
-| `key` | string | Unique identifier for the setting | Any valid identifier |
 | `type` | string | The input type and data format | See Setting Types below |
 | `label` | string | Display name shown to users | Any descriptive text |
 | `default` | any | Default value when not configured | Must match the setting type |
@@ -77,7 +100,7 @@ All setting types support these base properties:
 | `alignment` | string | Text alignment in UI | `"left"`, `"center"`, `"right"` |
 | `description` | string | Help text shown to users | Descriptive explanation |
 | `order` | number | Display order within section | Numeric ordering (default: 100) |
-| `conditions` | array | Show/hide based on other settings | See Conditional Settings |
+| `conditions` | object | Show/hide based on other settings | See Conditional Settings |
 | `disabled` | boolean | Whether the setting is disabled | `true`, `false` (default: `false`) |
 | `readonly` | boolean | Whether the setting is read-only | `true`, `false` (default: `false`) |
 | `fixed` | boolean | Whether the setting value is fixed | `true`, `false` (default: `false`) |
@@ -93,12 +116,13 @@ Basic single-line text input for short values like names, URLs, or identifiers.
 
 ```json
 {
-  "key": "website_url",
-  "type": "string",
-  "label": "Website URL",
-  "default": "https://example.com",
-  "required": true,
-  "description": "The website to display (include https://)"
+  "website_url": {
+    "type": "string",
+    "label": "Website URL",
+    "default": "https://example.com",
+    "required": true,
+    "description": "The website to display (include https://)"
+  }
 }
 ```
 
@@ -108,14 +132,15 @@ Basic single-line text input for short values like names, URLs, or identifiers.
 **Query Parameters Example:**
 ```json
 {
-  "key": "api_endpoint",
-  "type": "string",
-  "label": "API Endpoint",
-  "default": "https://api.example.com/data",
-  "query_params": [
-    {"key": "format", "value": "json"},
-    {"key": "version", "value": "v2"}
-  ]
+  "api_endpoint": {
+    "type": "string",
+    "label": "API Endpoint",
+    "default": "https://api.example.com/data",
+    "query_params": [
+      {"key": "format", "value": "json"},
+      {"key": "version", "value": "v2"}
+    ]
+  }
 }
 ```
 
@@ -125,13 +150,14 @@ Multi-line textarea for longer content like descriptions, custom CSS, or JSON co
 
 ```json
 {
-  "key": "custom_css",
-  "type": "text",
-  "label": "Custom CSS",
-  "default": "/* Custom styles */\n.header { color: blue; }",
-  "description": "Additional CSS to customize the display",
-  "rows": 10,
-  "cols": 50
+  "custom_css": {
+    "type": "text",
+    "label": "Custom CSS",
+    "default": "/* Custom styles */\n.header { color: blue; }",
+    "description": "Additional CSS to customize the display",
+    "rows": 10,
+    "cols": 50
+  }
 }
 ```
 
@@ -142,13 +168,14 @@ Multi-line textarea for longer content like descriptions, custom CSS, or JSON co
 **JSON Configuration Example:**
 ```json
 {
-  "key": "api_config",
-  "type": "text",
-  "label": "API Configuration",
-  "rows": 8,
-  "cols": 50,
-  "default": "{\n  \"endpoint\": \"https://api.example.com\",\n  \"timeout\": 5000\n}",
-  "description": "JSON configuration for API settings"
+  "api_config": {
+    "type": "text",
+    "label": "API Configuration",
+    "rows": 8,
+    "cols": 50,
+    "default": "{\n  \"endpoint\": \"https://api.example.com\",\n  \"timeout\": 5000\n}",
+    "description": "JSON configuration for API settings"
+  }
 }
 ```
 
@@ -158,12 +185,13 @@ Masked text input for sensitive information. Values are automatically encrypted 
 
 ```json
 {
-  "key": "api_key",
-  "type": "password",
-  "label": "API Key",
-  "required": true,
-  "secret": true,
-  "description": "Your service API key (will be encrypted)"
+  "api_key": {
+    "type": "password",
+    "label": "API Key",
+    "required": true,
+    "secret": true,
+    "description": "Your service API key (will be encrypted)"
+  }
 }
 ```
 
@@ -175,11 +203,12 @@ Checkbox for true/false values.
 
 ```json
 {
-  "key": "enable_animations",
-  "type": "boolean", 
-  "label": "Enable Animations",
-  "default": true,
-  "description": "Enable smooth transitions and effects"
+  "enable_animations": {
+    "type": "boolean", 
+    "label": "Enable Animations",
+    "default": true,
+    "description": "Enable smooth transitions and effects"
+  }
 }
 ```
 
@@ -191,14 +220,15 @@ Numeric input that only accepts whole numbers (no decimals).
 
 ```json
 {
-  "key": "refresh_interval",
-  "type": "integer",
-  "label": "Refresh Interval (seconds)",
-  "default": 30,
-  "min": 10,
-  "max": 3600,
-  "step": 5,
-  "description": "How often to refresh the data"
+  "refresh_interval": {
+    "type": "integer",
+    "label": "Refresh Interval (seconds)",
+    "default": 30,
+    "min": 10,
+    "max": 3600,
+    "step": 5,
+    "description": "How often to refresh the data"
+  }
 }
 ```
 
@@ -213,15 +243,16 @@ Numeric input that accepts decimal/floating-point numbers.
 
 ```json
 {
-  "key": "zoom_level",
-  "type": "decimal",
-  "label": "Zoom Level",
-  "default": 1.0,
-  "min": 0.5,
-  "max": 3.0,
-  "step": 0.1,
-  "decimals": 1,
-  "description": "Display zoom factor"
+  "zoom_level": {
+    "type": "decimal",
+    "label": "Zoom Level",
+    "default": 1.0,
+    "min": 0.5,
+    "max": 3.0,
+    "step": 0.1,
+    "decimals": 1,
+    "description": "Display zoom factor"
+  }
 }
 ```
 
@@ -237,15 +268,16 @@ Interactive slider for selecting numeric values within a defined range.
 
 ```json
 {
-  "key": "opacity",
-  "type": "range",
-  "label": "Background Opacity",
-  "default": 80,
-  "min": 0,
-  "max": 100,
-  "step": 5,
-  "show_input_field": true,
-  "description": "Background transparency level"
+  "opacity": {
+    "type": "range",
+    "label": "Background Opacity",
+    "default": 80,
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "show_input_field": true,
+    "description": "Background transparency level"
+  }
 }
 ```
 
@@ -258,15 +290,16 @@ Interactive slider for selecting numeric values within a defined range.
 **Advanced Range Example:**
 ```json
 {
-  "key": "volume_level",
-  "type": "range",
-  "label": "Volume Level",
-  "default": 75,
-  "min": 0,
-  "max": 100,
-  "step": 1,
-  "show_input_field": true,
-  "description": "Audio volume percentage"
+  "volume_level": {
+    "type": "range",
+    "label": "Volume Level",
+    "default": 75,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "show_input_field": true,
+    "description": "Audio volume percentage"
+  }
 }
 ```
 
@@ -278,16 +311,17 @@ Dropdown menu with predefined options.
 
 ```json
 {
-  "key": "theme",
-  "type": "select",
-  "label": "Theme",
-  "default": "modern",
-  "options": [
-    {"value": "modern", "label": "Modern"},
-    {"value": "classic", "label": "Classic"},
-    {"value": "minimal", "label": "Minimal"}
-  ],
-  "description": "Choose the visual theme"
+  "theme": {
+    "type": "select",
+    "label": "Theme",
+    "default": "modern",
+    "options": [
+      {"value": "modern", "label": "Modern"},
+      {"value": "classic", "label": "Classic"},
+      {"value": "minimal", "label": "Minimal"}
+    ],
+    "description": "Choose the visual theme"
+  }
 }
 ```
 
@@ -300,27 +334,28 @@ Dropdown that can load options dynamically from an API endpoint or use static op
 
 ```json
 {
-  "key": "data_source",
-  "type": "advanced_select",
-  "label": "Data Source",
-  "placeholder": "Select a data source",
-  "no_option_text": "No options available",
-  "default": {"label": "Weather Data", "value": "weather"},
-  "option_object": {
-    "value_property": "value",
-    "label_property": "label",
-    "options": [
-      {"value": "weather", "label": "Weather Data"},
-      {"value": "news", "label": "News Feed"}
-    ],
-    "url": "",
-    "search_param": "",
-    "response_data": "",
-    "should_fetch_on_load": false,
-    "should_throttle_request": false,
-    "should_use_local_filter": true
-  },
-  "description": "Select a data source for your integration"
+  "data_source": {
+    "type": "advanced_select",
+    "label": "Data Source",
+    "placeholder": "Select a data source",
+    "no_option_text": "No options available",
+    "default": {"label": "Weather Data", "value": "weather"},
+    "option_object": {
+      "value_property": "value",
+      "label_property": "label",
+      "options": [
+        {"value": "weather", "label": "Weather Data"},
+        {"value": "news", "label": "News Feed"}
+      ],
+      "url": "",
+      "search_param": "",
+      "response_data": "",
+      "should_fetch_on_load": false,
+      "should_throttle_request": false,
+      "should_use_local_filter": true
+    },
+    "description": "Select a data source for your integration"
+  }
 }
 ```
 
@@ -343,19 +378,20 @@ Dropdown that can load options dynamically from an API endpoint or use static op
 **API Integration Example:**
 ```json
 {
-  "key": "user_selection",
-  "type": "advanced_select",
-  "label": "Select User",
-  "placeholder": "Search users...",
-  "option_object": {
-    "value_property": "id",
-    "label_property": "name",
-    "url": "https://api.example.com/users",
-    "search_param": "q",
-    "response_data": "data.users",
-    "should_fetch_on_load": true,
-    "should_throttle_request": true,
-    "should_use_local_filter": false
+  "user_selection": {
+    "type": "advanced_select",
+    "label": "Select User",
+    "placeholder": "Search users...",
+    "option_object": {
+      "value_property": "id",
+      "label_property": "name",
+      "url": "https://api.example.com/users",
+      "search_param": "q",
+      "response_data": "data.users",
+      "should_fetch_on_load": true,
+      "should_throttle_request": true,
+      "should_use_local_filter": false
+    }
   }
 }
 ```
@@ -368,14 +404,15 @@ Interactive color picker interface for selecting colors in hex format.
 
 ```json
 {
-  "key": "brand_color",
-  "type": "color",
-  "label": "Brand Color", 
-  "default": "#2196F3",
-  "placement": "bottom",
-  "hide_color_palette": false,
-  "hide_alpha": false,
-  "description": "Primary color for the interface"
+  "brand_color": {
+    "type": "color",
+    "label": "Brand Color", 
+    "default": "#2196F3",
+    "placement": "bottom",
+    "hide_color_palette": false,
+    "hide_alpha": false,
+    "description": "Primary color for the interface"
+  }
 }
 ```
 
@@ -387,24 +424,26 @@ Interactive color picker interface for selecting colors in hex format.
 **Examples:**
 ```json
 {
-  "key": "background_color",
-  "type": "color",
-  "label": "Background Color",
-  "default": "#2196F3FF",
-  "hide_alpha": false,
-  "description": "Background color with transparency support"
+  "background_color": {
+    "type": "color",
+    "label": "Background Color",
+    "default": "#2196F3FF",
+    "hide_alpha": false,
+    "description": "Background color with transparency support"
+  }
 }
 ```
 
 ```json
 {
-  "key": "text_color",
-  "type": "color", 
-  "label": "Text Color",
-  "default": "#000000",
-  "hide_alpha": true,
-  "hide_color_palette": true,
-  "description": "Solid text color without transparency"
+  "text_color": {
+    "type": "color", 
+    "label": "Text Color",
+    "default": "#000000",
+    "hide_alpha": true,
+    "hide_color_palette": true,
+    "description": "Solid text color without transparency"
+  }
 }
 ```
 
@@ -414,12 +453,13 @@ File browser that allows users to select media files from their Q-Play media lib
 
 ```json
 {
-  "key": "background_image",
-  "type": "media_library",
-  "label": "Background Image",
-  "description": "Choose an image from your media library",
-  "mime_group": "image",
-  "origin": "https://your-qplay-instance.com"
+  "background_image": {
+    "type": "media_library",
+    "label": "Background Image",
+    "description": "Choose an image from your media library",
+    "mime_group": "image",
+    "origin": "https://your-qplay-instance.com"
+  }
 }
 ```
 
@@ -489,15 +529,16 @@ Button that redirects users to an external URL for configuration (like OAuth flo
 
 ```json
 {
-  "key": "oauth_setup",
-  "type": "redirect_button",
-  "label": "Connect Social Media Account",
-  "button_url": "https://api.social.com/oauth/authorize?client_id=YOUR_CLIENT_ID",
-  "button_text": "Connect Account",
-  "button_variant": "primary",
-  "button_size": "normal",
-  "query_param_key": "access_token",
-  "description": "Authorize access to your social media account"
+  "oauth_setup": {
+    "type": "redirect_button",
+    "label": "Connect Social Media Account",
+    "button_url": "https://api.social.com/oauth/authorize?client_id=YOUR_CLIENT_ID",
+    "button_text": "Connect Account",
+    "button_variant": "primary",
+    "button_size": "normal",
+    "query_param_key": "access_token",
+    "description": "Authorize access to your social media account"
+  }
 }
 ```
 
@@ -511,14 +552,15 @@ Button that redirects users to an external URL for configuration (like OAuth flo
 **OAuth Integration Example:**
 ```json
 {
-  "key": "google_auth",
-  "type": "redirect_button",
-  "label": "Google Authentication",
-  "button_url": "https://accounts.google.com/oauth/authorize?client_id=${client_id}&redirect_uri=https://app.q-play.io/integration/manage?state=${integration_id}&response_type=code&scope=profile email",
-  "button_text": "Connect Google Account",
-  "button_variant": "primary",
-  "query_param_key": "code",
-  "description": "Connect your Google account for authentication"
+  "google_auth": {
+    "type": "redirect_button",
+    "label": "Google Authentication",
+    "button_url": "https://accounts.google.com/oauth/authorize?client_id=${client_id}&redirect_uri=https://app.q-play.io/integration/manage?state=${integration_id}&response_type=code&scope=profile email",
+    "button_text": "Connect Google Account",
+    "button_variant": "primary",
+    "query_param_key": "code",
+    "description": "Connect your Google account for authentication"
+  }
 }
 ```
 
@@ -537,6 +579,8 @@ You can make settings conditional based on the values of other settings. This al
 
 #### Condition Structure
 
+Conditions are defined as an **object** where each key is the setting identifier to check:
+
 ```json
 {
   "conditions": {
@@ -546,11 +590,10 @@ You can make settings conditional based on the values of other settings. This al
     }
   }
 }
-
 ```
 
 **Condition Properties:**
-- `setting`: The key of another setting to check (string)
+- Object key: The key of another setting to check
 - `value`: The value the referenced setting must have (any type)
 - `type`: The action to take (`"hide"` or `"disable"`)
 
@@ -561,15 +604,13 @@ You can make settings conditional based on the values of other settings. This al
 #### Basic Example
 
 ```json
-[
-  {
-    "key": "enable_forecast",
+{
+  "enable_forecast": {
     "type": "boolean",
     "label": "Show Weather Forecast",
     "default": true
   },
-  {
-    "key": "forecast_days",
+  "forecast_days": {
     "type": "integer",
     "label": "Forecast Days",
     "default": 5,
@@ -582,44 +623,43 @@ You can make settings conditional based on the values of other settings. This al
       }
     }
   }
-]
+}
 ```
 
 #### Multiple Conditions Example
 
-Multiple conditions in the array act as AND logic - all must be satisfied.
+Multiple conditions in the object act as AND logic - all must be satisfied.
 
 ```json
 {
-  "key": "advanced_config",
-  "type": "text",
-  "label": "Advanced Configuration",
-  "conditions": {
-    "user_level": {
-      "value": "advanced",
-      "type": "hide"
+  "advanced_config": {
+    "type": "text",
+    "label": "Advanced Configuration",
+    "conditions": {
+      "user_level": {
+        "value": "advanced",
+        "type": "hide"
+      },
+      "enable_advanced": {
+        "value": true,
+        "type": "hide"
+      }
     },
-    "enable_advanced": {
-      "value": true,
-      "type": "hide"
-    }
-  },
-  "description": "Only visible when user level is 'advanced' AND advanced features are enabled"
+    "description": "Only visible when user level is 'advanced' AND advanced features are enabled"
+  }
 }
 ```
 
 #### Disable vs Hide Example
 
 ```json
-[
-  {
-    "key": "api_enabled",
+{
+  "api_enabled": {
     "type": "boolean",
     "label": "Enable API Integration",
     "default": false
   },
-  {
-    "key": "api_key",
+  "api_key": {
     "type": "password",
     "label": "API Key",
     "conditions": {
@@ -629,8 +669,7 @@ Multiple conditions in the array act as AND logic - all must be satisfied.
       }
     }
   },
-  {
-    "key": "api_timeout",
+  "api_timeout": {
     "type": "integer",
     "label": "API Timeout (seconds)",
     "default": 30,
@@ -641,7 +680,7 @@ Multiple conditions in the array act as AND logic - all must be satisfied.
       }
     }
   }
-]
+}
 ```
 
 In this example:
@@ -653,32 +692,28 @@ In this example:
 Group related settings using the `section` property. All settings with the same section value will be grouped together.
 
 ```json
-[
-  {
-    "key": "api_key",
+{
+  "api_key": {
     "type": "password",
     "label": "API Key",
     "section": "authentication"
   },
-  {
-    "key": "api_endpoint",
+  "api_endpoint": {
     "type": "string",
     "label": "API Endpoint",
     "section": "authentication"
   },
-  {
-    "key": "theme_color",
+  "theme_color": {
     "type": "color",
     "label": "Theme Color",
     "section": "appearance"
   },
-  {
-    "key": "font_size",
+  "font_size": {
     "type": "integer",
     "label": "Font Size",
     "section": "appearance"
   }
-]
+}
 ```
 
 ### Layout Control
@@ -687,11 +722,12 @@ Control the width and alignment of settings in the UI:
 
 ```json
 {
-  "key": "title",
-  "type": "string",
-  "label": "Title",
-  "layout": "full",
-  "alignment": "center"
+  "title": {
+    "type": "string",
+    "label": "Title",
+    "layout": "full",
+    "alignment": "center"
+  }
 }
 ```
 
@@ -712,25 +748,22 @@ Control the width and alignment of settings in the UI:
 
 #### App Level (Global)
 ```json
-[
-  {
-    "key": "brand_color",
+{
+  "brand_color": {
     "type": "color",
     "label": "Brand Color",
     "default": "#2196F3",
     "section": "branding",
     "order": 1
   },
-  {
-    "key": "company_name",
+  "company_name": {
     "type": "string",
     "label": "Company Name",
     "default": "",
     "section": "branding",
     "order": 2
   },
-  {
-    "key": "timezone",
+  "timezone": {
     "type": "select",
     "label": "Display Timezone",
     "default": "UTC",
@@ -743,14 +776,13 @@ Control the width and alignment of settings in the UI:
     "section": "localization",
     "order": 1
   }
-]
+}
 ```
 
 #### App Template Level (Display)
 ```json
-[
-  {
-    "key": "layout_style",
+{
+  "layout_style": {
     "type": "select",
     "label": "Layout Style",
     "default": "modern",
@@ -762,34 +794,30 @@ Control the width and alignment of settings in the UI:
     "section": "layout",
     "order": 1
   },
-  {
-    "key": "show_forecast",
+  "show_forecast": {
     "type": "boolean",
     "label": "Show Forecast",
     "default": true,
     "section": "content",
     "order": 1
   },
-  {
-    "key": "forecast_days",
+  "forecast_days": {
     "type": "range",
     "label": "Forecast Days",
     "default": 5,
     "min": 1,
     "max": 7,
     "show_input_field": true,
-    "conditions": [
-      {
-        "setting": "show_forecast",
+    "conditions": {
+      "show_forecast": {
         "value": true,
         "type": "hide"
       }
-    ],
+    },
     "section": "content",
     "order": 2
   },
-  {
-    "key": "temperature_unit",
+  "temperature_unit": {
     "type": "select",
     "label": "Temperature Unit",
     "default": "celsius",
@@ -800,14 +828,13 @@ Control the width and alignment of settings in the UI:
     "section": "formatting",
     "order": 1
   }
-]
+}
 ```
 
 #### Integration Level (Data Source)
 ```json
-[
-  {
-    "key": "api_key",
+{
+  "api_key": {
     "type": "password",
     "label": "OpenWeather API Key",
     "required": true,
@@ -816,8 +843,7 @@ Control the width and alignment of settings in the UI:
     "section": "authentication",
     "order": 1
   },
-  {
-    "key": "location",
+  "location": {
     "type": "string",
     "label": "Location",
     "default": "London,UK",
@@ -826,8 +852,7 @@ Control the width and alignment of settings in the UI:
     "section": "location",
     "order": 1
   },
-  {
-    "key": "units",
+  "units": {
     "type": "select",
     "label": "API Units",
     "default": "metric",
@@ -838,8 +863,7 @@ Control the width and alignment of settings in the UI:
     "section": "configuration",
     "order": 1
   },
-  {
-    "key": "refresh_interval",
+  "refresh_interval": {
     "type": "integer",
     "label": "Refresh Interval (minutes)",
     "default": 30,
@@ -849,15 +873,14 @@ Control the width and alignment of settings in the UI:
     "section": "performance",
     "order": 1
   }
-]
+}
 ```
 
 ### E-commerce Dashboard Settings
 
 ```json
-[
-  {
-    "key": "store_url",
+{
+  "store_url": {
     "type": "string",
     "label": "Store URL",
     "required": true,
@@ -865,8 +888,7 @@ Control the width and alignment of settings in the UI:
     "section": "store_connection",
     "order": 1
   },
-  {
-    "key": "access_token",
+  "access_token": {
     "type": "password",
     "label": "Store Access Token",
     "required": true,
@@ -874,8 +896,7 @@ Control the width and alignment of settings in the UI:
     "section": "store_connection",
     "order": 2
   },
-  {
-    "key": "time_period",
+  "time_period": {
     "type": "select",
     "label": "Time Period",
     "default": "today",
@@ -888,33 +909,30 @@ Control the width and alignment of settings in the UI:
     "section": "data_filtering",
     "order": 1
   },
-  {
-    "key": "auto_refresh",
+  "auto_refresh": {
     "type": "boolean",
     "label": "Auto Refresh",
     "default": true,
     "section": "performance",
     "order": 1
   },
-  {
-    "key": "refresh_rate",
+  "refresh_rate": {
     "type": "range",
     "label": "Refresh Rate (minutes)",
     "default": 5,
     "min": 1,
     "max": 60,
     "show_input_field": true,
-    "conditions": [
-      {
-        "setting": "auto_refresh",
+    "conditions": {
+      "auto_refresh": {
         "value": true,
         "type": "hide"
       }
-    ],
+    },
     "section": "performance",
     "order": 2
   }
-]
+}
 ```
 
 ## Security Best Practices
@@ -925,12 +943,13 @@ Always use `secret: true` with `password` type for sensitive data:
 
 ```json
 {
-  "key": "database_password",
-  "type": "password",
-  "label": "Database Password",
-  "secret": true,
-  "required": true,
-  "description": "Database password (will be encrypted)"
+  "database_password": {
+    "type": "password",
+    "label": "Database Password",
+    "secret": true,
+    "required": true,
+    "description": "Database password (will be encrypted)"
+  }
 }
 ```
 
@@ -938,12 +957,13 @@ Always use `secret: true` with `password` type for sensitive data:
 
 ```json
 {
-  "key": "api_token",
-  "type": "password",
-  "label": "API Token",
-  "secret": true,
-  "required": true,
-  "description": "Your API authentication token"
+  "api_token": {
+    "type": "password",
+    "label": "API Token",
+    "secret": true,
+    "required": true,
+    "description": "Your API authentication token"
+  }
 }
 ```
 
@@ -1034,33 +1054,29 @@ Always use `secret: true` with `password` type for sensitive data:
 
 #### Feature Toggles
 ```json
-[
-  {
-    "key": "enable_feature_x",
+{
+  "enable_feature_x": {
     "type": "boolean",
     "label": "Enable Advanced Feature",
     "default": false
   },
-  {
-    "key": "feature_x_config",
+  "feature_x_config": {
     "type": "text",
     "label": "Feature Configuration",
-    "conditions": [
-      {
-        "setting": "enable_feature_x",
+    "conditions": {
+      "enable_feature_x": {
         "value": true,
         "type": "hide"
       }
-    ]
+    }
   }
-]
+}
 ```
 
 #### Tiered Settings
 ```json
-[
-  {
-    "key": "user_level",
+{
+  "user_level": {
     "type": "select",
     "label": "User Level",
     "default": "basic",
@@ -1069,19 +1085,17 @@ Always use `secret: true` with `password` type for sensitive data:
       {"value": "advanced", "label": "Advanced User"}
     ]
   },
-  {
-    "key": "advanced_options",
+  "advanced_options": {
     "type": "text",
     "label": "Advanced Options",
-    "conditions": [
-      {
-        "setting": "user_level",
+    "conditions": {
+      "user_level": {
         "value": "advanced",
         "type": "hide"
       }
-    ]
+    }
   }
-]
+}
 ```
 
 ## Troubleshooting Settings
@@ -1096,11 +1110,11 @@ Always use `secret: true` with `password` type for sensitive data:
 **Settings not saving:**
 - Validate JSON syntax in setting definitions
 - Check required field validation
-- Ensure setting `key` is unique within the same level
+- Ensure setting key is unique within the same level
 - Verify `default` value matches the setting type
 
 **Conditional settings not working:**
-- Verify condition structure uses array format: `[{setting, value, type}]`
+- Verify condition structure uses object format: `{"setting_key": {"value": ..., "type": "hide|disable"}}`
 - Check `type` is either `"hide"` or `"disable"`
 - Ensure value types match exactly (e.g., `true` not `"true"`)
 - Verify parent setting key exists and is correct
