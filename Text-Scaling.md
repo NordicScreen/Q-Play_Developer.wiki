@@ -21,8 +21,8 @@
 <html>
 <head>
   <!-- 1. Include the required scripts -->
-  <script type="text/javascript" src="/app/script/q-play-core.js"></script>
-  <script type="text/javascript" src="/app/script/text-scaling.js"></script>
+  <script type="text/javascript" src="/app/scripts/q-play-core.js"></script>
+  <script type="text/javascript" src="/app/scripts/text-scaling.js"></script>
   
   <style>
     /* 3. Use rem units for all measurements */
