@@ -16,6 +16,7 @@
 - [`setImageResource`](#setImageResource)
 - [`setDataResource`](#setDataResource)
 - [`triggerError`](#triggerError)
+- [`getDate`](#getDate)
 
 ### `sendRequest`
 
@@ -459,3 +460,93 @@ Triggers a script error, used with conditions.
         },
         "order": 10
     }
+
+
+### `getDate`
+
+Returns a formatted date string relative to today.
+
+- Required number of args: 0
+- Return: string (formatted date)
+- Usage:
+    ```
+    {
+        "function": "getDate",
+        "args": [
+            <daysOffset>,  # [Optional] Number of days to add to today. Default: 0. Negative values go back in time.
+            "<format>",    # [Optional] Date format. Default: "YYYY-MM-DD". Supported: "YYYY-MM-DD", "DD-MM-YYYY", "MM-DD-YYYY".
+            "<timezone>"   # [Optional] IANA timezone. Default: server time. Example: "Europe/Copenhagen".
+        ],
+        "as": "<variableName>",
+        "order": <order>
+    }
+    ```
+- Example (get today's date in Danish format):
+    ```
+    {
+        "function": "getDate",
+        "args": [
+            0,
+            "DD-MM-YYYY",
+            "Europe/Copenhagen"
+        ],
+        "as": "startDate",
+        "order": 10
+    }
+    ```
+- Example (get date 60 days from now):
+    ```
+    {
+        "function": "getDate",
+        "args": [
+            60,
+            "DD-MM-YYYY",
+            "Europe/Copenhagen"
+        ],
+        "as": "endDate",
+        "order": 20
+    }
+    ```
+- Example (get date 7 days ago):
+    ```
+    {
+        "function": "getDate",
+        "args": [
+            -7,
+            "YYYY-MM-DD"
+        ],
+        "as": "pastDate",
+        "order": 10
+    }
+    ```
+- Example (typical booking integration - fetch events for the next 30 days):
+    ```
+    [
+        {
+            "function": "getDate",
+            "args": [0, "DD-MM-YYYY", "Europe/Copenhagen"],
+            "as": "startDate",
+            "order": 10
+        },
+        {
+            "function": "getDate",
+            "args": [30, "DD-MM-YYYY", "Europe/Copenhagen"],
+            "as": "endDate",
+            "order": 20
+        },
+        {
+            "function": "sendRequest",
+            "args": [
+                "${api_url}?from=${startDate}&to=${endDate}",
+                { "method": "get", "headers": { "Authorization": "Bearer ${api_key}" } }
+            ],
+            "as": "response",
+            "order": 30
+        },
+        {
+            "function": "setDataResource",
+            "args": ["events", "${response}"],
+            "order": 40
+        }
+    ]
+    ```
